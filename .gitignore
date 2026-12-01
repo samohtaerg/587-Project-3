@@ -170,3 +170,4 @@ results/memory/*.pickle
 
 # course handout (not redistributed)
 assignment3-systems.pdf
+.scratch/

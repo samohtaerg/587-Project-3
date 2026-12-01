@@ -1,11 +1,13 @@
 # How to run everything
 
-All GPU work is driven by one master script. From the repo root on the cluster:
+All GPU work is driven by one master script. On the Torch login node, from the repo root:
 
 ```bash
-bash scripts/run_all.sh          # on an interactive GPU node (H100 for the flash benchmark)
-sbatch scripts/run_all.sh        # or as a batch job; edit the #SBATCH partition/account lines first
+bash scripts/run_all.sh                       # builds the env on /scratch, then sbatch's itself (H200, torch_pr_651_general)
+bash scripts/run_all.sh --constraint=l40s     # extra arguments are passed to sbatch
 ```
+
+The environment lives in `/scratch/$USER/venvs/cse587-a3` (uv caches under `/scratch/$USER/.cache`).
 
 It runs, in order (each step logs to `logs/<step>.log`; a failing step does not stop the rest):
 

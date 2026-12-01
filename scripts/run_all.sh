@@ -1,20 +1,31 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=cse587-a3
+#SBATCH --account=torch_pr_651_general
 #SBATCH --gres=gpu:1
+#SBATCH --constraint=h200
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=10:00:00
 #SBATCH --output=logs/run_all_%j.out
-## Uncomment / edit for your cluster:
-##SBATCH --partition=<gpu partition with H100s>
-##SBATCH --account=<allocation>
 #
-# Master script: runs every job end to end (setup -> tests -> benchmarks -> profiles -> tables -> PDF).
-#   bash scripts/run_all.sh            # on an interactive GPU node
-#   sbatch scripts/run_all.sh          # as a batch job (run from the repo root)
-# Skip steps with SKIP="03 07", run only some with ONLY="02 08".
-# A failing step is logged and the remaining steps still run.
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
+# Master script. On the Torch login node, from the repo root:
+#   bash scripts/run_all.sh
+# builds the environment on /scratch (needs internet), then submits itself with sbatch.
+# Extra arguments go to sbatch, e.g.  bash scripts/run_all.sh --constraint=l40s --time=04:00:00
+# Run only some steps with ONLY="02 08", skip some with SKIP="03".
+# A failing step is logged in logs/<step>.log and the remaining steps still run.
+
+if [ -z "${SLURM_JOB_ID:-}" ]; then
+  cd "$(dirname "$0")/.."
+  mkdir -p logs
+  echo "== setting up the environment on the login node =="
+  bash scripts/00_setup.sh || { echo "setup failed"; exit 1; }
+  echo "== submitting =="
+  sbatch "$@" scripts/run_all.sh
+  exit $?
+fi
+
+cd "$SLURM_SUBMIT_DIR"
 mkdir -p logs
 STEPS=(00_setup 01_tests 04_mixed_precision 02_e2e_benchmark 05_memory 03_nsys 06_attention_bench 07_flash_bench 08_tables_writeup)
 status=()

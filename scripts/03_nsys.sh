@@ -3,7 +3,21 @@
 # around forward / backward / optimizer_step and inside attention. Warm-up is excluded by the
 # analysis script through the "measure" NVTX range.
 source "$(dirname "$0")/_common.sh"
+if ! command -v nsys >/dev/null; then
+  # try the module system (Lmod / environment modules); their init scripts are not `set -u` safe
+  set +u
+  for f in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh /usr/share/lmod/lmod/init/bash; do
+    [ -f "$f" ] && source "$f" && break
+  done
+  if type module >/dev/null 2>&1; then
+    for m in nsight-systems nsight_systems nsys cuda; do
+      module load "$m" >/dev/null 2>&1 && command -v nsys >/dev/null && break
+    done
+  fi
+  set -u
+fi
 if ! command -v nsys >/dev/null; then echo "nsys not found; skipping"; exit 0; fi
+echo "using $(command -v nsys)"
 mkdir -p results/nsys
 for size in small medium; do
   for ctx in 128 256 512 1024; do
