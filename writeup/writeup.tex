@@ -9,14 +9,13 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\setlist{itemsep=2pt,topsep=3pt}
 \usepackage{microtype}
+\setlist{itemsep=2pt,topsep=3pt}
 \emergencystretch=3em
-\graphicspath{{../results/memory/}{../results/figures/}}
 
 % ---------------------------------------------------------------------------
-% Numbers measured on the GPU are pulled in from ../results/tables (built by
-% systems/make_tables.py). Anything that has not been run yet shows a marker.
+% Measured numbers that are regenerated on every run come from
+% ../results/tables (systems/make_tables.py); missing ones print a marker.
 \newcommand{\notrun}{\textbf{\textcolor{red}{[not run yet]}}}
 \newcommand{\AutoBenchB}{\notrun}  \newcommand{\AutoBenchC}{\notrun}
 \newcommand{\AutoNsysA}{\notrun}   \newcommand{\AutoNsysB}{\notrun}
@@ -25,301 +24,315 @@
 \newcommand{\AutoToy}{\notrun}     \newcommand{\AutoMixedC}{\notrun}
 \newcommand{\AutoMemC}{\notrun}    \newcommand{\AutoMemE}{\notrun}
 \newcommand{\AutoAttnOOM}{\notrun} \newcommand{\AutoFlash}{\notrun}
+\newcommand{\AutoTests}{\notrun}
 \IfFileExists{../results/tables/autotext.tex}{\input{../results/tables/autotext.tex}}{}
 \newcommand{\tab}[1]{\IfFileExists{../results/tables/#1.tex}{\input{../results/tables/#1.tex}}{\par\noindent Table \texttt{\detokenize{#1}}: \notrun\par}}
 \newcommand{\fig}[2]{\IfFileExists{../results/#1}{\includegraphics[width=#2\linewidth]{../results/#1}}{\fbox{\texttt{\detokenize{#1}}: \notrun}}}
-\newcommand{\deliv}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\ans}[1]{\par\medskip\noindent\textbf{#1}\quad}
 
-\title{CSE 587 Assignment 3: Systems --- Write-up}
+\title{CSE 587 Assignment 3: Systems}
 \author{Aoran Chen}
 \date{}
 
 \begin{document}
 \maketitle
 
-\paragraph{Notation.} $B$ is the batch size, $T$ the context (sequence) length of the language model,
-$N$ the sequence length in the stand-alone attention benchmarks, $d_{\text{model}}$ the model width,
-$d_{\text{ff}}$ the feed-forward width, $h$ the number of heads, $d_h=d_{\text{model}}/h$ the head
-dimension and $n_{\text{vocab}}=10{,}000$ the vocabulary size.
-In the attention problems, $d$ is the head embedding dimension, $Q,K,V\in\mathbb{R}^{N\times d}$ are the
-queries, keys and values of one batch element, $S=QK^\top/\sqrt d$ the scores, $P=\operatorname{softmax}(S)$
-row-wise, $O=PV$ the output, and $L_i=\log\sum_j \exp S_{ij}$ the row-wise logsumexp.
-MiB means $2^{20}$ bytes and GiB $2^{30}$ bytes. All timings are wall-clock milliseconds
-bracketed by \texttt{torch.cuda.synchronize()}. The code for every number below is in
-\texttt{systems/}, and \texttt{scripts/run\_all.sh} regenerates all of them.
+\section*{Summary}
+
+We profiled the Transformer language model from Assignment~1 on a single NVIDIA H200 and then replaced its
+attention with a FlashAttention-2 kernel written in Triton. Five observations organize the results.
+\begin{enumerate}
+  \item \emph{Small workloads are limited by the CPU.} For the small model at context length $T\le 256$, a
+        forward pass takes about 22\,ms whatever $T$ is: the GPU finishes each kernel faster than Python can
+        launch the next one. Speed-ups that make kernels faster do nothing in this regime.
+  \item \emph{Once the GPU is busy, matrix multiplication dominates.} FP32 GEMM kernels account for about 70\% of
+        forward-pass GPU time (64--79\% across sizes and context lengths), and the backward pass costs twice the
+        forward pass, as its FLOP count predicts.
+  \item \emph{FLOPs are a poor proxy for time outside matrix multiplication.} The softmax inside attention does
+        about $25\times$ fewer FLOPs than the $PV$ product, yet it takes longer, because it moves the
+        $T\times T$ score tensor through memory several times.
+  \item \emph{Mixed precision pays off only at scale.} BF16 autocast makes every phase 6--17\% slower at $T=128$
+        and up to $2.4\times$ faster at $T=1024$.
+  \item \emph{Attention memory is quadratic, and FlashAttention removes it.} Eager attention stores two
+        $N\times N$ matrices for the backward pass (16\,GiB at $N=16{,}384$, batch 8). The Triton kernel stores
+        only the output and one logsumexp value per query.
+\end{enumerate}
+
+\paragraph{Setup and notation.} All runs use one NVIDIA H200 (141\,GB), PyTorch~2.6 and Triton~3.2. FP32 matrix
+multiplications use true FP32 arithmetic (PyTorch's default, with TF32 off). $B$ denotes the batch size, $T$ the
+context length of the language model, $d_{\text{model}}$ the model width, $h$ the number of heads,
+$d_h=d_{\text{model}}/h$ the head dimension and $n_{\text{vocab}}=10{,}000$ the vocabulary size; the language-model
+experiments use $B=4$. In the stand-alone attention experiments, $N$ is the sequence length, $d$ the head
+dimension, $Q,K,V\in\mathbb{R}^{N\times d}$ the queries, keys and values of one batch element,
+$S=QK^\top/\sqrt d$ the scores, $P=\operatorname{softmax}(S)$ (row-wise), $O=PV$ the output and
+$L_i=\log\sum_j e^{S_{ij}}$ the logsumexp of row $i$. A gradient of the loss with respect to $X$ is written $dX$.
+MiB and GiB are $2^{20}$ and $2^{30}$ bytes. Times are wall-clock milliseconds between two calls to
+\texttt{torch.cuda.synchronize()}. Every number in this report is produced by \texttt{scripts/run\_all.sh}.
 
 %============================================================================
 \section{Profiling and benchmarking}
 
-\subsection*{Problem (benchmarking\_script)}
+\subsection*{benchmarking\_script}
 
-\deliv{(a)} \texttt{systems/benchmark.py} builds a \texttt{BasicsTransformerLM} from a named size
-(Table~1 of the handout) or explicit hyperparameters, draws a random batch of token ids
-($B=4$, $n_{\text{vocab}}=10{,}000$), runs $w$ warm-up steps and then times $n$ steps. \texttt{--mode} selects
-\texttt{forward} (inference, under \texttt{torch.no\_grad}), \texttt{forward\_backward} or
-\texttt{train\_step} (forward, cross-entropy, backward, AdamW step). Each phase is timed separately with
-\texttt{timeit.default\_timer()} and every step ends in \texttt{torch.cuda.synchronize()}. Further flags
-add BF16 autocast (\texttt{--mixed bf16}), \texttt{torch.compile} (\texttt{--compile}), NVTX ranges
-(\texttt{--nvtx}, \texttt{--annotate-attention}) and a memory snapshot (\texttt{--memory-snapshot}).
-\texttt{systems/sweep.py} runs each configuration in its own process, so an out-of-memory error in one
-configuration leaves the others untouched.
+\ans{(a)} \texttt{systems/benchmark.py} builds a \texttt{BasicsTransformerLM} of a given size, draws a random batch of
+token ids, runs $w$ warm-up steps and times $n$ steps with \texttt{timeit.default\_timer()}. The flag
+\texttt{--mode} chooses inference (\texttt{forward}, under \texttt{torch.no\_grad}), \texttt{forward\_backward}, or
+\texttt{train\_step} (forward, cross-entropy, backward, AdamW). Each phase is timed separately and closed by a
+synchronization. Further flags turn on BF16 autocast, \texttt{torch.compile}, NVTX annotation and memory snapshots.
+\texttt{systems/sweep.py} runs every configuration in a fresh process.
 
-\deliv{(b)} \AutoBenchB{} The full sweep is in Table~\ref{tab:e2e}. The standard deviation is a small
-fraction of the mean: once warmed up, every step launches the same kernels on the same shapes, so the
-GPU does identical work each time. The backward pass takes about twice as long as the forward pass,
-as expected from its FLOP count: each matrix multiply $Y=XW$ in the forward pass becomes two in the
-backward pass, $\nabla_X = \nabla_Y W^\top$ and $\nabla_W = X^\top\nabla_Y$.
+\ans{(b)} At $T=512$ a forward pass takes 22.8\,ms (small) and 55.4\,ms (medium), and a backward pass takes
+38.8\,ms and 108.5\,ms (Table~\ref{tab:e2e}). Variability is small: the standard deviation is below 1\% of the mean
+for every medium-model timing and every backward pass. The small model's forward pass varies by up to 5\%,
+because its duration is set by the CPU, which is noisier than the GPU.
+
+Two regimes appear in Table~\ref{tab:e2e}. When the GPU is busy (medium model at $T\ge512$, small model at
+$T=1024$), the backward pass costs $1.95$--$1.99\times$ the forward pass, which matches its FLOP count: each product $Y=XW$ in the forward pass becomes
+two products, $dX=dY\,W^\top$ and $dW=X^\top dY$. When the GPU is idle part of the time (small model, $T\le256$),
+forward and backward both take about 22\,ms regardless of $T$, because the time is spent launching kernels from
+Python.
 
 \tab{e2e}
 
-\deliv{(c)} \AutoBenchC{} (Table~\ref{tab:warmup}). Without warm-up the first measured step pays
-one-time costs: creating the CUDA context and cuBLAS handles, loading kernel binaries into the GPU
-(PyTorch loads CUDA modules lazily), cuBLAS choosing an algorithm for each new matrix shape, and the caching
-allocator obtaining memory from the driver with \texttt{cudaMalloc}. That single slow step inflates the
-mean and produces a large standard deviation. One or two warm-up steps remove most of this, yet the
-first few steps can still differ: the allocator keeps growing its pool until the pattern of
-allocations repeats, the GPU raises its clock from idle to boost only after some sustained load, and
-CPU-side caches (Python, the autograd graph builder) are still warm-starting. Steady state arrives
-after a handful of steps, which is why the timings use five.
+\ans{(c)} Without warm-up, the first step takes 927\,ms (small) and 892\,ms (medium), about $40\times$ and
+$16\times$ a steady-state step. This one step inflates the mean of ten steps to 114\,ms and 139\,ms and the
+standard deviation to 286\,ms and 265\,ms (Table~\ref{tab:warmup}). The first step pays one-time costs: creating
+the CUDA context and cuBLAS handles, loading kernel binaries onto the GPU, letting cuBLAS choose an algorithm for
+each new matrix shape, and letting the caching allocator obtain memory from the driver. One or two warm-up steps
+remove almost all of it. The small model still runs 2\% slower and four times noisier with one warm-up step than
+with five, because the allocator's pool and the GPU clocks settle over the first few steps.
 
 \tab{warmup}
 
-\subsection*{Problem (nsys\_profile)}
+\subsection*{nsys\_profile}
 
-Each profile (\texttt{scripts/03\_nsys.sh}) records five training steps of one model size and one context
-length, with NVTX ranges \texttt{warmup}, \texttt{measure}, \texttt{forward}, \texttt{backward},
-\texttt{optimizer\_step} and the three ranges inside attention. \texttt{systems/nsys\_analyze.py} reads the
-SQLite export, keeps only ranges inside \texttt{measure}, and assigns each kernel to the NVTX range in which
-its launching CUDA runtime call started (the kernel itself may run later on the GPU).
-Table~\ref{tab:nsys} summarizes all profiles; Tables~\ref{tab:nsys_kernels_forward}--\ref{tab:nsys_kernels_forward_backward}
-list the top kernels for one representative profile.
+Each profile covers five training steps of one model size and one context length, with NVTX ranges around the
+warm-up, the measured steps, each phase (forward, backward, optimizer step) and the three stages of attention.
+\texttt{systems/nsys\_analyze.py} reads the exported SQLite database, keeps the measured steps, and assigns every
+kernel to the NVTX range in which its launching CUDA call was made. Tables~\ref{tab:nsys} and \ref{tab:nsys_top}
+summarize all profiles;
+Tables~\ref{tab:nsys_kernels_forward}--\ref{tab:nsys_kernels_forward_backward} list the top kernels of one.
 
 \tab{nsys}
+\tab{nsys_top}
 
-\deliv{(a)} \AutoNsysA{} The NVTX range and the Python timer agree closely, because both bracket the
-same region and the benchmark synchronizes at its end; the remaining gap is the profiler's tracing overhead.
-The GPU kernel time is lower than the wall time when the CPU cannot launch kernels fast enough to keep the
-GPU busy (small models, short contexts), and close to it when kernels are long.
+\ans{(a)} \AutoNsysA{} The NVTX forward range agrees with the Python timer, since both bracket the same work and
+end with a synchronization. The kernel time measures how long the GPU computes; it falls short of the wall time
+for the small model at short context, where the GPU waits for the CPU between kernels.
 
-\deliv{(b)} \AutoNsysB{} The top kernel is a cuBLAS GEMM. Its launch count follows from the model: every
-block runs seven projections ($W_Q,W_K,W_V,W_O$ and the three SwiGLU matrices) and two batched attention
-matmuls ($QK^\top$ and $PV$), and the LM head adds one more; cuBLAS picks a kernel per shape, so a single
-kernel name covers the subset of these matmuls that share a shape class. In the backward pass every matmul
-turns into two with transposed operands, so the kernel that dominates forward+backward can be a different
-GEMM variant (for example one specialised for the transposed layout of $\nabla_W = X^\top \nabla_Y$).
+\ans{(b)} \AutoNsysB{} All the large kernels are FP32 GEMMs using fused multiply-add (\texttt{ffma},
+\texttt{simt\_sgemm} in their names), since TF32 tensor cores are off. A forward pass runs nine matrix
+multiplications per block (seven projections and two attention products) plus the LM head, 109 for the small model
+and 217 for the medium one. cuBLAS picks a kernel for each shape, so the top kernel covers one family of shapes and
+its launch count depends on the size and context length (Table~\ref{tab:nsys_top}). The backward pass multiplies transposed
+operands, for which cuBLAS selects other kernels, so a different GEMM leads once backward is included.
 
 \tab{nsys_kernels_forward}
 
-\deliv{(c)} \AutoNsysC{} These are the memory-bound elementwise and reduction kernels: the pieces of the
-hand-written softmax (row max, subtract, \texttt{exp}, row sum, divide), RMSNorm (square, mean,
-\texttt{rsqrt}, multiply), SiLU and the SwiGLU product, RoPE (multiplies, adds, the interleaving copy),
-the causal-mask \texttt{where}, residual additions, and copies made by \texttt{rearrange(...).contiguous()}.
-Each reads and writes whole activation tensors while doing a few FLOPs per element.
+\ans{(c)} \AutoNsysC{} These are elementwise and reduction kernels: the residual additions, the division, maximum,
+exponential and sum of the softmax, the causal-mask \texttt{where}, the multiplications of RMSNorm, SiLU and RoPE,
+and the copies made by \texttt{rearrange}. Each one reads and writes a whole activation tensor while performing one
+or two operations per element.
 
-\deliv{(d)} \AutoNsysD{} The backward pass is about as matmul-heavy as the forward pass, so the drop in the
-matmul share over a full training step comes from the optimizer: the provided AdamW launches more than ten
-elementwise kernels per parameter tensor (moment updates, square root, division, weight decay, each allocating
-a fresh tensor, plus two \texttt{zeros\_like} calls that run every step because they are evaluated as default
-arguments of \texttt{state.get}), all of them memory-bound. Elementwise kernels therefore take a larger fraction of a training
-step than of a forward pass.
+\ans{(d)} \AutoNsysD{} The backward pass is about as GEMM-heavy as the forward pass, so the drop comes from the
+optimizer: the provided AdamW launches 15 elementwise kernels per parameter tensor, over 111 tensors, with no
+matrix multiplication at all (Table~\ref{tab:nsys_kernels_optimizer_step}). Two of the 15 are fill kernels from
+\texttt{zeros\_like} calls that run at every step, because they appear as default arguments of
+\texttt{state.get}.
 
 \tab{nsys_kernels_backward}
 \tab{nsys_kernels_optimizer_step}
 \tab{nsys_kernels_forward_backward}
 
-\deliv{(e)} Per layer and per head, $QK^\top$ and $PV$ each cost $2T^2d_h$ FLOPs, while the softmax costs
-about $5T^2$ (max, subtract, exponentiate, sum, divide), a FLOP ratio of $4T^2d_h/5T^2 = 4d_h/5\approx 51$ for
-$d_h=64$. \AutoNsysE{} The runtime ratio is far below the FLOP ratio: softmax performs about one FLOP per
-4-byte element that it reads or writes, five times over the $B h T^2$ score tensor, so it runs at memory
-bandwidth, while the matmuls run near the arithmetic peak.
+\ans{(e)} \AutoNsysE{} Per head, the $PV$ product costs $2T^2d_h$ FLOPs and the softmax about $5T^2$ (maximum,
+subtraction, exponential, sum, division). The softmax nevertheless runs longer because it performs about one
+operation for every four bytes it reads or writes, and it passes over the $B\,h\,T^2$ score tensor five times. Its
+speed is set by memory bandwidth, while the GEMM runs near the arithmetic peak.
 
 %----------------------------------------------------------------------------
-\subsection*{Problem (mixed\_precision\_accumulation)}
+\subsection*{mixed\_precision\_accumulation}
 
-The four loops print $10.000134$, $9.953125$, $10.002136$ and $10.002136$
-(\texttt{systems/mixed\_precision.py}). The number $0.01$ has no exact binary representation; in FP16 the nearest value is
-$0.010002136$. (i) FP32 throughout: the error is only FP32 rounding, $1.3\times10^{-4}$. (ii) FP16 accumulator:
-near 10 the spacing between neighbouring FP16 numbers is $2^{-7}\approx 0.0078$, so every addition of $0.01$ is
-rounded to a multiple of $0.0078$ and the errors pile up to $0.047$. (iii) and (iv) give the same result,
-$1000\times 0.010002136$: PyTorch promotes the FP16 summand to FP32 before adding, so the accumulation itself is
-exact enough and the only error left is the FP16 representation of $0.01$. Accumulating low-precision values
-into a high-precision accumulator keeps the error at the level of the inputs' rounding; a low-precision
-accumulator adds a rounding error at every step.
+The four loops print 10.000134, 9.953125, 10.002136 and 10.002136. The FP16 number nearest to $0.01$ is
+$0.010002136$. With an FP32 accumulator (loops 1, 3 and 4), the sum is accurate up to the representation of
+$0.01$ in the summand's format. With an FP16 accumulator (loop 2), the sum drifts to 9.953: near 10, adjacent FP16
+numbers are $2^{-7}\approx0.0078$ apart, so each addition of $0.01$ is rounded to a multiple of $0.0078$ and the
+rounding errors accumulate over the 1000 additions. Loops 3 and 4 agree because PyTorch promotes the FP16 summand
+to FP32 before adding. Low-precision inputs are therefore safe as long as sums are accumulated in FP32.
 
-\subsection*{Problem (benchmarking\_mixed\_precision)}
+\subsection*{benchmarking\_mixed\_precision}
 
-\deliv{(a)} Under \texttt{torch.autocast("cuda", dtype=torch.float16)} with FP32 parameters:
+\ans{(a)} Inside \texttt{torch.autocast(device\_type="cuda", dtype=torch.float16)}, measured on the H200:
 \begin{itemize}
-  \item model parameters inside the context: \texttt{float32} (autocast casts copies on the fly and leaves
-        the stored parameters unchanged);
-  \item output of \texttt{fc1}: \texttt{float16} (linear layers run in the autocast dtype);
-  \item output of \texttt{ln}: \texttt{float32} (\texttt{layer\_norm} is on autocast's FP32 list);
-  \item logits (output of \texttt{fc2}): \texttt{float16};
-  \item loss: \texttt{float32} (\texttt{cross\_entropy}/\texttt{log\_softmax} run in FP32);
-  \item gradients: \texttt{float32}, the dtype of the parameters they belong to.
+  \item model parameters: \texttt{float32}; autocast casts temporary copies and leaves the stored weights as they are;
+  \item output of \texttt{fc1}: \texttt{float16}; linear layers run in the autocast type;
+  \item output of \texttt{ln}: \texttt{float32}; \texttt{layer\_norm} is on autocast's FP32 list;
+  \item logits: \texttt{float16};
+  \item loss: \texttt{float32}; \texttt{cross\_entropy} runs in FP32;
+  \item gradients: \texttt{float32}, the type of the parameters.
 \end{itemize}
-\AutoToy
 
-\deliv{(b)} Layer normalization computes a mean and a variance, i.e.\ sums over the feature dimension
-followed by a division by $\sqrt{\sigma^2+\epsilon}$. In FP16 the squares in the variance can overflow
-($\max = 65504$), the default $\epsilon=10^{-5}$ lies below the smallest normal FP16 number
-($6.1\times10^{-5}$), and the reductions lose precision as in the accumulation experiment, so autocast keeps
-layer norm in FP32. BF16 has the exponent range of FP32, which removes the overflow and underflow problems,
-but it has only 8 significand bits ($\approx$ 2--3 decimal digits), so the mean and variance reductions would
-still be inaccurate. In practice the statistics are still computed in FP32 with BF16 (the provided RMSNorm
-upcasts its input to FP32 for this reason), while the elementwise affine part can run in BF16.
+\ans{(b)} Layer normalization computes a mean and a variance by summing over the feature dimension, and then
+divides by $\sqrt{\sigma^2+\epsilon}$. In FP16 the squared entries can overflow (the largest FP16 value is
+65{,}504), $\epsilon=10^{-5}$ falls below the smallest normal FP16 value ($6.1\times10^{-5}$), and the sums lose
+precision as in the accumulation experiment. BF16 has the exponent range of FP32, which removes the overflow and
+underflow, but it carries only 8 significant bits, so the two sums remain inaccurate. The statistics should
+therefore still be computed in FP32 under BF16; the provided RMSNorm does exactly this by upcasting its input.
 
-\deliv{(c)} \AutoMixedC{} Full results are in Table~\ref{tab:mixed} and Figure~\ref{fig:mixed}.
-BF16 matmuls run on tensor cores at many times the FP32 rate, so the gain comes from the matmuls; the
-elementwise kernels are bandwidth-bound, and autocast adds cast kernels and keeps some operations (softmax
-pieces such as \texttt{exp}, reductions, RMSNorm) in FP32. The speed-up therefore grows with model size and
-context length, as the matmuls take a larger share of the step, and it is smallest for the small model at short
-context, where kernel-launch overhead and elementwise kernels dominate.
+\ans{(c)} BF16 autocast pays off only when the GPU is the bottleneck. At $T=128$ it makes the forward and backward
+passes of both models 6--17\% slower; at $T=1024$ it speeds up the forward pass by $1.7\times$ (small) and $2.2\times$ (medium) and the backward
+pass by $2.1\times$ and $2.4\times$ (Table~\ref{tab:mixed}, Figure~\ref{fig:mixed}). In the CPU-bound regime,
+autocast only adds work: it inserts a cast before every matrix multiplication, which adds kernels to launch. Once
+the GPU is busy, the matrix multiplications move from FP32 fused multiply-adds to BF16 tensor cores, whose peak
+throughput is more than ten times higher. The backward pass benefits sooner ($1.5\times$ for the small model at
+$T=512$, where the forward pass is still slower) because it has twice the matrix work. The gain grows with model
+size and context length.
 
 \tab{mixed}
 \begin{figure}[ht]\centering\fig{figures/mixed_speedup.png}{0.55}
-\caption{Speed-up of BF16 autocast over FP32 for forward+backward.}\label{fig:mixed}\end{figure}
+\caption{Speed-up of BF16 autocast over FP32 for forward plus backward.}\label{fig:mixed}\end{figure}
 
 %----------------------------------------------------------------------------
-\subsection*{Problem (memory\_profiling)}
+\subsection*{memory\_profiling}
 
-\deliv{(a)} Figure~\ref{fig:memtl} shows the active-memory timelines of the small model at $T=512$ (the same
-view as \texttt{pytorch.org/memory\_viz}; \texttt{results/memory/*.html} is the interactive version and the
-pickles can be dropped on the site). In the forward pass (inference, no autograd) memory stays near the size of
-the parameters, with one short spike per block from the attention score tensors and a final spike from the
-logits; activations are freed as soon as the next layer has consumed them. In the training step memory climbs
-in twelve steps during the forward pass, as each block saves its activations for backward, peaks at the start
-of the backward pass (logits and their gradient), then falls in steps as the backward pass frees the saved
-activations of each block, and the optimizer step at the end shows short parameter-sized bumps from the
-temporaries of AdamW. The three stages are clearly distinguishable by these shapes.
+\ans{(a)} Figure~\ref{fig:memtl} shows the active memory of the small model at $T=512$, reconstructed from the
+allocator trace (the same quantity as the ``Active Memory Timeline'' of \texttt{pytorch.org/memory\_viz};
+\texttt{results/memory/*.html} contains the interactive view). The stages are easy to read off. In inference,
+memory stays near the 0.48\,GiB of parameters and rises in twelve identical spikes of about 0.2\,GiB, one per block,
+as the attention tensors of that block are created and freed; a last, smaller spike holds the logits. In a training
+step, memory climbs in twelve steps during the forward pass as each block saves its activations, peaks at 5.0\,GiB
+when the backward pass starts, falls in twelve steps as the backward pass frees them, and levels off at 2.1\,GiB
+during the optimizer step. That plateau consists mostly of the parameters, their gradients and the two AdamW
+moment estimates, $4\times0.48=1.9$\,GiB.
 
 \begin{figure}[ht]\centering
 \fig{memory/snapshot_small_512_forward_none_timeline.png}{0.49}\hfill
 \fig{memory/snapshot_small_512_train_step_none_timeline.png}{0.49}
-\caption{Active memory timeline, small model, $T=512$, FP32. Left: forward pass. Right: forward, backward and
-optimizer step.}\label{fig:memtl}\end{figure}
+\caption{Active memory of the small model at $T=512$ in FP32. Left: inference forward pass. Right: forward pass,
+backward pass and optimizer step.}\label{fig:memtl}\end{figure}
 
-\deliv{(b)} Peak memory per context length is in Table~\ref{tab:memory}.
+\ans{(b)} Peak memory is 550, 587 and 747\,MiB for a forward pass and 2{,}286, 3{,}134 and 5{,}199\,MiB for a full
+training step at $T=128$, 256 and 512 (Table~\ref{tab:memory}).
 
 \tab{memory}
 
-\deliv{(c)} \AutoMemC{} Mixed precision reduces memory only modestly. Parameters, gradients and the two
-AdamW moments stay in FP32 (16 bytes per parameter, about 2\,GiB for the 129M-parameter small model), autocast
-adds BF16 copies of the weights, and the attention activations largely stay in FP32 because \texttt{exp} and
-the division of the softmax are on autocast's FP32 list. Only the matmul inputs and outputs saved for backward
-shrink to two bytes per element.
+\ans{(c)} Mixed precision does not reduce memory much, and at short contexts it increases it. The inference peak
+rises by 180--250\,MiB (550\,$\to$\,797\,MiB at $T=128$), about the size of the BF16 copy of the 129M weights
+that autocast caches (245\,MiB). The training peak changes by $+1\%$, $-8\%$ and $-16\%$ at $T=128$, 256 and
+512 (2{,}286\,$\to$\,2{,}309, 3{,}134\,$\to$\,2{,}898 and 5{,}199\,$\to$\,4{,}343\,MiB). Parameters, gradients and AdamW moments stay in FP32, and many activations stay FP32 as well, because the
+softmax's exponential and sums are on autocast's FP32 list. Only the inputs saved by matrix multiplications shrink
+to two bytes, so the savings grow with the share of memory held by activations.
 
-\deliv{(d)} The residual stream holds one $d_{\text{model}}$-vector per token, so one activation tensor has
-$B\cdot T\cdot d_{\text{model}}$ FP32 entries. For the small model at the reference $T=512$:
-$4\cdot 512\cdot 768\cdot 4\ \text{bytes} = 6{,}291{,}456\ \text{bytes} = 6\ \text{MiB}$
-(1.5, 3 and 12\,MiB at $T=128, 256, 1024$; Table~\ref{tab:residual_stream}).
+\ans{(d)} One residual-stream tensor holds $B\cdot T\cdot d_{\text{model}}$ FP32 values. For the small model at
+$T=512$: $4\cdot512\cdot768\cdot4$ bytes $=6{,}291{,}456$ bytes $=6$\,MiB (1.5, 3 and 12\,MiB at $T=128$, 256 and
+1024; Table~\ref{tab:residual_stream}).
 
 \tab{residual_stream}
 
-\deliv{(e)} At the lowest detail level the largest allocations of a forward pass at $T=512$ are the logits,
-$B\cdot T\cdot n_{\text{vocab}}\cdot 4 = 78.1$\,MiB, allocated by the \texttt{einsum} in \texttt{Linear.forward} of the LM head,
-followed by the attention tensors of shape $(B,h,T,T)$, $4\cdot12\cdot512^2\cdot4 = 48$\,MiB each, allocated in
-\texttt{scaled\_dot\_product\_attention} (the $QK^\top$ \texttt{einsum}, the division by $\sqrt{d_k}$, the
-\texttt{where} for the causal mask, and each step of \texttt{softmax}). \AutoMemE
+\ans{(e)} At $T=512$ the largest allocation is 78.1\,MiB: the logits, $B\cdot T\cdot n_{\text{vocab}}\cdot4$ bytes,
+created by the \texttt{einsum} in \texttt{Linear.forward} of the LM head. Next come allocations of 48\,MiB, six per
+block: the tensors of shape $(B,h,T,T)$, $4\cdot12\cdot512^2\cdot4$ bytes, created in
+\texttt{scaled\_dot\_product\_attention} by the $QK^\top$ \texttt{einsum}, the division by $\sqrt{d_k}$, the
+causal-mask \texttt{where}, and three lines of \texttt{softmax} (subtracting the maximum, exponentiating,
+normalizing).
 
 %============================================================================
 \section{Optimizing attention}
 
-\subsection*{Problem (pytorch\_attention)}
+\subsection*{pytorch\_attention}
 
-\texttt{systems/bench\_attention.py} uses $B=8$, one head, $d\in\{16,32,64,128\}$,
-$N\in\{256,1024,4096,8192,16384\}$, times 100 forward and 100 backward passes after warm-up, and records the
-allocated memory just before the backward pass starts (Table~\ref{tab:attention}, Figure~\ref{fig:attn}).
+\texttt{systems/bench\_attention.py} uses batch 8, one head, $d\in\{16,32,64,128\}$ and
+$N\in\{256,1024,4096,8192,16384\}$; we added $N=32{,}768$ to find where the H200 runs out of memory. Each entry
+averages 100 forward and 100 backward passes after warm-up, and the memory column is read just before the backward
+pass starts (Table~\ref{tab:attention}, Figure~\ref{fig:attn}).
 
 \tab{attention}
 
 \AutoAttnOOM
 
-\paragraph{Memory accounting at $N=16384$, $d=16$.} One $N\times N$ FP32 matrix for the whole batch takes
-$B N^2\cdot 4 = 8\cdot 16384^2\cdot 4$ bytes $=8$\,GiB, while $Q$, $K$, $V$ and $\nabla O$ take
-$4\cdot BNd\cdot 4 = 32$\,MiB together, a negligible amount. The forward pass creates the scores $S$, then
-$S/\sqrt d$, then inside \texttt{softmax} the shifted scores, their exponential $E$ and $P=E/\textstyle\sum E$; with
-the intermediate $S$ freed right away, four $N\times N$ matrices are alive at the peak, 32\,GiB. Autograd keeps
-two of them for the backward pass: $E$ (needed by the backward of \texttt{exp} and of the division) and $P$
-(needed by $\nabla V = P^\top\nabla O$), so 16\,GiB are held when the backward pass begins. The backward pass then
-creates $\nabla P = \nabla O\,V^\top$, the gradient through the division, the gradient through \texttt{exp} and the
-accumulated gradient of the shifted scores, about three to four more $N\times N$ temporaries alive at once, so the
-peak is about $16 + 24$ to $32$\,GiB, i.e.\ 40--48\,GiB. This exceeds a 40\,GB GPU, while $N=8192$ needs a quarter of
-that (about 12\,GiB).
+\paragraph{Memory accounting.} Take $N=16{,}384$ and $d=16$. One $N\times N$ FP32 matrix for the whole batch takes
+$BN^2\cdot4=8\cdot16384^2\cdot4$ bytes $=8$\,GiB; $Q$, $K$ and $V$ take 24\,MiB together. The forward pass computes
+$QK^\top$, divides it by $\sqrt d$, and inside \texttt{softmax} subtracts the row maximum, exponentiates
+($E$) and normalizes ($P=E/\sum E$). Autograd keeps two of these matrices for the backward pass: $E$, needed by the
+backward of the exponential and of the division, and $P$, needed by $dV=P^\top dO$. The memory in use before the
+backward pass is therefore $2\times8=16$\,GiB plus the inputs, and we measured 16{,}490\,MiB. The backward pass
+then creates $dP=dO\,V^\top$ and the gradients through the division, the exponential and the subtraction, about
+three to four more $N\times N$ temporaries alive at once, for a peak near $16+24$ to $32=40$--$48$\,GiB. This
+configuration fits in 141\,GB, but it would fail on a 40\,GB GPU. At $N=32{,}768$ every matrix is four times larger,
+and the same count gives 160--190\,GiB.
 
-\paragraph{Scaling and the fix.} The memory saved for backward is $\approx 2\cdot BN^2\cdot 4$ bytes: it grows
-quadratically with sequence length (four times per doubling of $N$) and barely depends on $d$, which only enters
-through the $O(BNd)$ inputs. The ``memory before backward'' column follows this: it quadruples each time $N$ doubles.
-To remove the cost, never store an $N\times N$ matrix: compute attention tile by tile with an online softmax,
-keep only $O$ and the logsumexp $L\in\mathbb{R}^{N}$ per row, and recompute the tiles of $P$ from $Q$, $K$ and $L$ in
-the backward pass. This is FlashAttention (tiling, recomputation and kernel fusion), which makes the saved memory
-$O(BNd)$.
+\paragraph{Scaling, and how to remove the cost.} The memory saved for the backward pass is $2\cdot BN^2\cdot4$ bytes.
+It grows quadratically in $N$ and does not involve $d$: from $N=4096$ to 8192 to 16{,}384 the measurements go from
+1.1 to 4.1 to 16.1\,GiB, a factor of four per doubling, and $d$ changes them by at most 6\%, the size of the
+inputs. The remedy is to never
+store an $N\times N$ matrix. Attention can be computed tile by tile with an online softmax, keeping only $O$ and the
+logsumexp vector $L\in\mathbb{R}^N$; in the backward pass, each tile of $P$ is recomputed from $Q$, $K$ and $L$.
+This is FlashAttention, and its saved memory is $O(BNd)$.
 
 \begin{figure}[ht]\centering\fig{figures/attention_latency.png}{0.85}
-\caption{Attention latency at $d=64$, eager vs.\ compiled.}\label{fig:attn}\end{figure}
+\caption{Attention latency at $d=64$, eager and compiled.}\label{fig:attn}\end{figure}
 
-\subsection*{Problem (torch\_compile)}
+\subsection*{torch\_compile}
 
-\deliv{(a)} Table~\ref{tab:attention} also contains the compiled attention
-(\texttt{torch.compile(scaled\_dot\_product\_attention)}, one specialised graph per shape). The compiler fuses the
-chain of softmax kernels into one or two Triton kernels, so the score matrix is read and written fewer times;
-the matmuls still go to cuBLAS, and the $N\times N$ matrix is still materialized.
+\ans{(a)} Table~\ref{tab:attention} includes \texttt{torch.compile(scaled\_dot\_product\_attention)}, compiled once per
+shape. The compiler fuses the chain of softmax kernels into a few Triton kernels, so the score matrix makes fewer
+round trips through memory. The two matrix products still go to cuBLAS, and the $N\times N$ matrix is still
+materialized.
 
-\deliv{(b)} Compiling the whole Transformer (Table~\ref{tab:compile_model}) fuses the elementwise chains of
-RMSNorm, SiLU/SwiGLU, RoPE and softmax and removes Python overhead between kernels; the full training step gains
-less in relative terms, since the backward matmuls are unchanged and the provided AdamW step, which runs outside
-the compiled module, is not compiled.
+\ans{(b)} Table~\ref{tab:compile_model} compares the vanilla and compiled models. Compilation fuses the elementwise
+chains of RMSNorm, SwiGLU, RoPE and softmax, and it cuts the number of kernel launches, which matters most in the
+CPU-bound regime of the small model. The training step gains less in relative terms: the backward matrix
+multiplications are unchanged, and the AdamW step runs outside the compiled module.
 
 \tab{compile_model}
 
 %----------------------------------------------------------------------------
-\subsection*{Problem (flash\_forward)}
+\subsection*{flash\_forward}
 
-All three parts live in \texttt{systems/flash\_attention.py}; \texttt{tests/adapters.py} returns the classes.
+All three parts are in \texttt{systems/flash\_attention.py}, and \texttt{tests/adapters.py} returns the classes.
+\AutoTests
 
-\deliv{(a)} \texttt{FlashAttentionPytorch} implements Algorithm~1 with $B_q=B_k=16$: for every query tile it
-keeps a running row maximum $m_i$, a running denominator $l_i$ and an unnormalised output $O_i$ in FP32,
-rescales them by $\exp(m^{(j-1)}_i-m^{(j)}_i)$ when a new key tile raises the maximum, and finally writes
-$O_i/l_i$ and $L_i=m_i+\log l_i$. It saves $L,Q,K,V,O$ for backward and passes
-\texttt{test\_flash\_forward\_pass\_pytorch}.
+\ans{(a)} \texttt{FlashAttentionPytorch} implements Algorithm~1 with $B_q=B_k=16$, where $B_q$ and $B_k$ are the
+numbers of rows in a query tile and a key tile. For each query tile it keeps, in FP32, a running row maximum $m$, a
+running normalizer $l=\sum_j e^{S_{ij}-m_i}$ and an unnormalized output. When a new key tile raises the maximum from
+$m^{\text{old}}$ to $m^{\text{new}}$, the normalizer and the output are multiplied by $e^{m^{\text{old}}-m^{\text{new}}}$
+before the new tile is added. After the last key tile it writes $O_i=\tilde O_i/l_i$ and $L_i=m_i+\log l_i$, and it
+saves $L,Q,K,V,O$ for the backward pass.
 
-\deliv{(b)} \texttt{flash\_fwd\_kernel} is the Triton version: launch grid $(T_q, B)$ with $T_q=\lceil N_q/B_q\rceil$,
-block pointers for $Q,K,V,O,L$ offset by the batch index, a single loop over key tiles that advances the $K$ and $V$
-block pointers at its end, FP32 on-chip buffers, $\tilde P$ cast to the dtype of $V$ before \texttt{tl.dot(..., acc=O)},
-and the output cast back to the input dtype before the store. Tile sizes are chosen per dtype and $d$
-(FP32: $64\times64$, or $64\times32$ for $d=128$; BF16: $128\times64$, or $128\times32$ for $d=128$), and a launch that
-needs more shared memory than the GPU has is retried with halved tiles. Out-of-range keys are masked with
-$-\infty$, so non-multiples of the tile size also work.
+\ans{(b)} \texttt{flash\_fwd\_kernel} is the same algorithm in Triton. The launch grid is $(T_q,B)$, with
+$T_q=\lceil N_q/B_q\rceil$ query tiles, so each program instance owns one query tile of one batch element. Block
+pointers for $Q,K,V,O,L$ are offset by the batch index, and a single loop over key tiles advances the $K$ and $V$
+pointers at its end. The running statistics stay in FP32; $\tilde P$ is cast to the type of $V$ before
+\texttt{tl.dot(..., acc=O)}, and $O$ is cast back to the input type before it is stored. Tile sizes depend on the
+type and on $d$ (FP32: $64\times64$, or $64\times32$ for $d=128$; BF16: $128\times64$, or $128\times32$ for $d=128$);
+a launch that exceeds shared memory is retried with halved tiles. Keys beyond the sequence end are masked with
+$-\infty$, so lengths that are not multiples of the tile size also work.
 
-\deliv{(c)} With \texttt{is\_causal: tl.constexpr} the kernel builds query and key index vectors, adds $-10^6$ to
-$S^{(j)}_i$ where the key index exceeds the query index, and stops the key loop after the tile that contains the
-diagonal, which skips about half of the work. \texttt{ctx.is\_causal} is saved for backward, and the flag defaults
-to \texttt{False}.
+\ans{(c)} With \texttt{is\_causal: tl.constexpr}, the kernel compares query and key indices and adds $-10^6$ to the
+scores of keys that lie after the query. The key loop ends at the tile containing the diagonal, which skips about half
+of the tiles. The flag is stored in \texttt{ctx.is\_causal} and defaults to \texttt{False}.
 
-\subsection*{Problem (flash\_backward)}
+\subsection*{flash\_backward}
 
-\texttt{flash\_backward} implements Eqs.~(13)--(19): it computes $D=\operatorname{rowsum}(O\circ\nabla O)$,
-recomputes $S$ (with the same causal mask) and $P=\exp(S-L)$, and returns
-$\nabla V=P^\top\nabla O$, $\nabla P=\nabla O V^\top$, $\nabla S=P\circ(\nabla P-D)$,
-$\nabla Q=\nabla S K/\sqrt d$ and $\nabla K=\nabla S^\top Q/\sqrt d$; the function is wrapped in
-\texttt{torch.compile}. Both autograd functions use it. All tests in \texttt{tests/test\_attention.py} pass
-(\texttt{results/test\_attention.txt}).
+\texttt{flash\_backward} implements Equations (13)--(19), compiled with \texttt{torch.compile}. It computes
+$D=\operatorname{rowsum}(O\circ dO)$, where $\circ$ is the elementwise product; it recomputes $S$ (with the same mask)
+and $P_{ij}=e^{S_{ij}-L_i}$; and it returns $dV=P^\top dO$, $dQ=dS\,K/\sqrt d$ and $dK=dS^\top Q/\sqrt d$, with
+$dS=P\circ(dP-D)$ and $dP=dO\,V^\top$. Both autograd functions use it.
 
-For the benchmark I also wrote a Triton backward (\texttt{FlashAttentionTritonFull}): one kernel per key tile
-accumulates $\nabla K$ and $\nabla V$ over the query tiles, and one kernel per query tile accumulates $\nabla Q$ over
-the key tiles, both recomputing $P$ from $L$. This split needs no atomic additions, and it keeps memory linear in $N$,
-whereas the compiled PyTorch backward still materializes $N\times N$ matrices.
+This backward pass still forms $N\times N$ matrices. For the benchmark we also wrote it in Triton
+(\texttt{FlashAttentionTritonFull}). One kernel per key tile accumulates $dK$ and $dV$ over the query tiles, and one
+kernel per query tile accumulates $dQ$ over the key tiles; both recompute $P$ from $L$. Splitting the work this way
+needs no atomic additions and keeps memory linear in $N$.
 
-\subsection*{Problem (flash\_benchmarking)}
+\subsection*{flash\_benchmarking}
 
-\texttt{systems/bench\_flash.py} uses \texttt{triton.testing.do\_bench} with batch 1, causal masking,
-$N=2^7,\dots,2^{16}$, $d=2^4,\dots,2^7$, BF16 and FP32, and reports the forward, backward and end-to-end latency of
-PyTorch attention, of FlashAttention-2 with the compiled backward, and of FlashAttention-2 with the Triton backward
-(Tables~\ref{tab:flash_bf16} and \ref{tab:flash_fp32}, Figure~\ref{fig:flash}). OOM marks configurations that ran out of
-memory. \AutoFlash
+\texttt{systems/bench\_flash.py} times, with \texttt{triton.testing.do\_bench}, the forward pass, the backward pass and
+both together, for batch 1 with causal masking, $N=2^7,\dots,2^{16}$, $d=2^4,\dots,2^7$, in BF16 and FP32. It
+compares PyTorch attention, FlashAttention-2 with the compiled PyTorch backward, and FlashAttention-2 with the Triton
+backward (Tables~\ref{tab:flash_bf16} and \ref{tab:flash_fp32}, Figure~\ref{fig:flash}; OOM marks runs out of
+memory). \AutoFlash
 
 \begin{figure}[ht]\centering\fig{figures/flash_latency.png}{0.95}
-\caption{Forward+backward latency at $d=64$.}\label{fig:flash}\end{figure}
+\caption{Forward plus backward latency at $d=64$.}\label{fig:flash}\end{figure}
 
 \tab{flash_bf16}
 \tab{flash_fp32}

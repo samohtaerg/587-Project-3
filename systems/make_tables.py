@@ -58,6 +58,23 @@ def tex_escape(s: str) -> str:
     return s
 
 
+def short_kernel(name: str) -> str:
+    """Compact display names for cuBLAS / CUTLASS GEMMs; other names pass through."""
+    m = re.search(r"sm\d+_xmma_gemm_\w*?_(tn|nn|nt|tt)_n_tilesize(\d+x\d+x\d+)", name)
+    if m:
+        return f"xmma_gemm {m.group(1)} {m.group(2)}"
+    m = re.search(r"cutlass_\d+_(simt|tensorop)_(\w*?gemm)_(\d+x\d+)_\w*?_(nn|nt|tn|tt)", name)
+    if m:
+        return f"cutlass {m.group(1)}_{m.group(2)} {m.group(3)} {m.group(4)}"
+    return name
+
+
+def tt(name: str) -> str:
+    """Typewriter text that may break after underscores (long CUDA kernel names)."""
+    name = short_kernel(name)
+    return "\\texttt{" + tex_escape(name).replace("\\_", "\\_\\allowbreak{}") + "}"
+
+
 def pm(m, s, digits=2) -> str:
     if m is None or (isinstance(m, float) and math.isnan(m)):
         return "--"
@@ -276,9 +293,9 @@ def memory_tables(w: Writer, res: str):
         for entry in big:
             if "forward" in entry["name"] and "none" in entry["name"] and entry.get("largest"):
                 top = entry["largest"][0]
-                frames = ", ".join(tex_escape(f) for f in top["frames"][:3])
+                frames = ", ".join(tt(f) for f in top["frames"][:3])
                 lines.append(f"{tex_escape(entry['name'].replace('snapshot_', ''))}: largest allocation "
-                             f"{top['size_mb']:.1f}\\,MiB, allocated from \\texttt{{{frames}}}")
+                             f"{top['size_mb']:.1f}\\,MiB, allocated from {frames}")
         if lines:
             w.macro("AutoMemE", "; ".join(lines) + ".")
 
@@ -289,8 +306,8 @@ def attention_tables(w: Writer, res: str):
     if not rows:
         return
     out = []
-    for d in [16, 32, 64, 128]:
-        for n in [256, 1024, 4096, 8192, 16384]:
+    for d in sorted({r["d_model"] for r in rows}):
+        for n in sorted({r["seq_len"] for r in rows}):
             e = find(rows, impl="eager", d_model=d, seq_len=n)
             c = find(rows, impl="compiled", d_model=d, seq_len=n)
             if not (e or c):
@@ -403,7 +420,7 @@ def nsys_tables(w: Writer, res: str):
     if not data:
         return
     e2e = read_jsonl(os.path.join(res, "e2e.jsonl"))
-    out = []
+    out, out_k = [], []
     for prof in data:
         m = re.match(r"(small|medium)_(\d+)", prof["profile"])
         if not m:
@@ -421,22 +438,28 @@ def nsys_tables(w: Writer, res: str):
         top_fb = fb.get("top", [{}])[0] if fb.get("top") else {}
         n_layers = MODEL_CONFIGS[size]["num_layers"]
         softmax = attn.get("computing softmax", {}).get("gpu_ms_per_step")
-        scores = attn.get("computing attention scores", {}).get("gpu_ms_per_step")
-        final = attn.get("final matmul", {}).get("gpu_ms_per_step")
+        pv = attn.get("final matmul", {}).get("gpu_ms_per_step")
         out.append({
             "size": size, "context": ctx,
-            "fwd NVTX wall (ms)": num(fwd.get("cpu_wall_ms_per_step")),
-            "fwd GPU kernels (ms)": num(fwd.get("gpu_ms_per_step")),
+            "fwd NVTX range (ms)": num(fwd.get("cpu_wall_ms_per_step")),
+            "fwd GPU busy (ms)": num(fwd.get("gpu_ms_per_step")),
             "fwd timeit (ms)": num(py["fwd_ms"]) if py and ok(py) else "--",
-            "top fwd kernel": top_f.get("kernel", "--")[:60],
-            "calls / fwd": num(top_f.get("calls_per_step"), 0),
-            "top fwd+bwd kernel": top_fb.get("kernel", "--")[:60],
-            "matmul % fwd": num(100 * fwd.get("matmul_fraction", float("nan")), 1),
-            "matmul % train step": num(100 * ts.get("matmul_fraction", float("nan")), 1) if ts else "--",
+            "GEMM % fwd": num(100 * fwd.get("matmul_fraction", float("nan")), 1),
+            "GEMM % train step": num(100 * ts.get("matmul_fraction", float("nan")), 1) if ts else "--",
             "softmax (ms/layer)": num(softmax / n_layers, 3) if softmax else "--",
-            "QK^T + PV (ms/layer)": num((scores + final) / n_layers, 3) if scores and final else "--",
+            "PV matmul (ms/layer)": num(pv / n_layers, 3) if pv else "--",
         })
-    w.table("nsys", pd.DataFrame(out), "Nsight Systems summary (per measured step, warm-up excluded via NVTX)")
+        out_k.append({
+            "size": size, "context": ctx,
+            "top fwd kernel": short_kernel(top_f.get("kernel", "--")),
+            "launches / fwd": num(top_f.get("calls_per_step"), 0),
+            "top fwd+bwd kernel": short_kernel(top_fb.get("kernel", "--")),
+        })
+    out.sort(key=lambda r: (r["size"] != "small", r["context"]))
+    out_k.sort(key=lambda r: (r["size"] != "small", r["context"]))
+    w.table("nsys", pd.DataFrame(out), "Nsight Systems: time per measured step (warm-up excluded via NVTX); "
+            "GEMM % is the share of GPU kernel time spent in matrix multiplication")
+    w.table("nsys_top", pd.DataFrame(out_k), "Nsight Systems: the kernel with the most GPU time")
 
     # Detailed kernel tables for one representative profile
     rep = next((p for p in data if p["profile"].startswith("small_512")), data[0] if data else None)
@@ -445,7 +468,7 @@ def nsys_tables(w: Writer, res: str):
             if not ph:
                 continue
             df = pd.DataFrame([
-                {"kernel": t["kernel"][:90], "ms / step": num(t["ms_per_step"], 3),
+                {"kernel": short_kernel(t["kernel"])[:90], "ms / step": num(t["ms_per_step"], 3),
                  "calls / step": num(t["calls_per_step"], 0), "% of phase": num(t["pct"], 1),
                  "matmul": "yes" if t["matmul"] else ""}
                 for t in ph["top"]
@@ -468,16 +491,16 @@ def nsys_tables(w: Writer, res: str):
         if fwd.get("top"):
             t = fwd["top"][0]
             txt = (f"For {tex_escape(rep['profile'].split('.')[0])}, the kernel with the most forward-pass GPU time is "
-                   f"\\texttt{{{tex_escape(t['kernel'][:70])}}} ({t['pct']:.0f}\\% of forward kernel time, "
+                   f"{tt(t['kernel'][:70])} ({t['pct']:.0f}\\% of forward kernel time, "
                    f"{t['calls_per_step']:.0f} launches per forward pass).")
             if fb.get("top"):
                 t2 = fb["top"][0]
                 same = "the same kernel" if t2["kernel"] == t["kernel"] else "a different kernel"
-                txt += (f" Over forward+backward the top kernel is \\texttt{{{tex_escape(t2['kernel'][:70])}}} "
+                txt += (f" Over forward+backward the top kernel is {tt(t2['kernel'][:70])} "
                         f"({t2['pct']:.0f}\\%), {same}.")
             w.macro("AutoNsysB", txt)
         if fwd.get("non_matmul_top"):
-            items = ", ".join(f"\\texttt{{{tex_escape(k['kernel'][:60])}}} ({k['pct']:.1f}\\%)" for k in fwd["non_matmul_top"][:5])
+            items = ", ".join(f"{tt(k['kernel'][:60])} ({k['pct']:.1f}\\%)" for k in fwd["non_matmul_top"][:5])
             w.macro("AutoNsysC", f"Largest non-matmul kernels in the forward pass ({tex_escape(rep['profile'].split('.')[0])}): {items}.")
         if fwd and ts:
             w.macro("AutoNsysD",
@@ -485,19 +508,19 @@ def nsys_tables(w: Writer, res: str):
                     f"{100*ts['matmul_fraction']:.1f}\\% over a full training step "
                     f"(optimizer step alone: {rep['phases'].get('optimizer_step', {}).get('gpu_ms_per_step', float('nan')):.2f}\\,ms of GPU time per step).")
         attn = rep.get("attention", {})
-        if attn.get("computing softmax") and attn.get("computing attention scores") and attn.get("final matmul"):
+        if attn.get("computing softmax") and attn.get("final matmul"):
             size = "small" if rep["profile"].startswith("small") else "medium"
-            m = re.match(r"(small|medium)_(\d+)", rep["profile"])
-            ctx = int(m.group(2))
             cfg = MODEL_CONFIGS[size]
+            nl = cfg["num_layers"]
             d_head = cfg["d_model"] // cfg["num_heads"]
-            sm = attn["computing softmax"]["gpu_ms_per_step"]
-            mm = attn["computing attention scores"]["gpu_ms_per_step"] + attn["final matmul"]["gpu_ms_per_step"]
-            flop_ratio = 4 * d_head / 5
+            sm = attn["computing softmax"]["gpu_ms_per_step"] / nl
+            pv = attn["final matmul"]["gpu_ms_per_step"] / nl
+            sc = attn.get("computing attention scores", {}).get("gpu_ms_per_step", float("nan")) / nl
             w.macro("AutoNsysE",
-                    f"Measured ({tex_escape(rep['profile'].split('.')[0])}): softmax {sm/cfg['num_layers']:.3f}\\,ms per layer vs.\\ "
-                    f"{mm/cfg['num_layers']:.3f}\\,ms for the two attention matmuls, a runtime ratio of "
-                    f"{mm/sm:.2f} (matmul/softmax), while the FLOP ratio is about $4d_h/5 = {flop_ratio:.0f}$.")
+                    f"In {tex_escape(rep['profile'].split('.')[0])}, per layer the softmax takes {sm:.3f}\\,ms of GPU time and the "
+                    f"$PV$ matmul {pv:.3f}\\,ms (the score range, $QK^\\top$ plus scaling and masking, takes {sc:.3f}\\,ms). "
+                    f"The softmax is thus {sm/pv:.1f}$\\times$ slower than the $PV$ matmul while performing "
+                    f"$2d_h/5 \\approx {2*d_head/5:.0f}\\times$ fewer FLOPs.")
 
 
 def mixed_precision_macros(w: Writer, res: str):
@@ -512,6 +535,16 @@ def mixed_precision_macros(w: Writer, res: str):
     if t:
         w.macro("AutoToy", f"Measured on {tex_escape(mp['device'])}: " + "; ".join(
             f"{tex_escape(k)}: \\texttt{{{tex_escape(v if isinstance(v, str) else ', '.join(v))}}}" for k, v in t.items()) + ".")
+
+
+def tests_macro(w: Writer, res: str):
+    path = os.path.join(res, "test_attention.txt")
+    if not os.path.exists(path):
+        return
+    txt = open(path).read()
+    m = re.findall(r"=+ (.*?) in [0-9.]+s", txt)
+    if m:
+        w.macro("AutoTests", f"Test result on the GPU: \\texttt{{{tex_escape(m[-1])}}}.")
 
 
 def residual_stream_table(w: Writer):
@@ -532,7 +565,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     w = Writer(args.out)
     for fn in (e2e_tables, warmup_tables, mixed_tables, memory_tables, attention_tables, compile_tables,
-               flash_tables, nsys_tables, mixed_precision_macros):
+               flash_tables, nsys_tables, mixed_precision_macros, tests_macro):
         try:
             fn(w, args.results)
         except Exception as err:  # keep going: one broken input should not block the other tables

@@ -22,7 +22,8 @@ from basics.model import scaled_dot_product_attention
 from .common import append_jsonl, env_info, is_oom, mean_std
 
 D_MODELS = [16, 32, 64, 128]
-SEQ_LENS = [256, 1024, 4096, 8192, 16384]
+# the handout's grid, plus 32768 to locate the out-of-memory point on a 141 GB H200
+SEQ_LENS = [256, 1024, 4096, 8192, 16384, 32768]
 BATCH = 8
 
 
