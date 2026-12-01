@@ -12,6 +12,9 @@ SCRATCH_DIR="/scratch/$USER"
 export UV_CACHE_DIR="$SCRATCH_DIR/.cache/uv"
 export UV_PYTHON_INSTALL_DIR="$SCRATCH_DIR/.local/share/uv/python"
 export UV_PROJECT_ENVIRONMENT="$SCRATCH_DIR/venvs/cse587-a3"
+# Triton and torch.compile build C extensions: they need Python.h, which uv-managed Pythons ship
+# and the system /usr/bin/python3.12 on Torch does not.
+export UV_PYTHON_PREFERENCE=only-managed
 export TRITON_CACHE_DIR="$SCRATCH_DIR/.cache/triton"
 export PATH="$HOME/.local/bin:$PATH"
 # Inside a Slurm job the environment is already installed: never touch the network there.

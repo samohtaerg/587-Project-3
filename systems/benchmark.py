@@ -14,7 +14,8 @@ forward_backward  forward + loss + backward; forward and backward are timed sepa
 train_step        forward + loss + backward + AdamW step; each phase timed separately
 
 Every step ends with torch.cuda.synchronize(), and each timed phase is bracketed by a synchronize,
-so the measured wall-clock time covers the GPU work launched in that phase.
+so the measured wall-clock time covers the GPU work launched in that phase. The closing synchronize
+sits inside the phase's NVTX range, so in nsys the range length equals the timed phase.
 """
 
 from __future__ import annotations
@@ -72,7 +73,7 @@ def run_step(model, optimizer, x, y, mode: str, mixed: str | None, device: str, 
         t0 = clock()
         with grad_ctx, nvtx_range("forward", nvtx), autocast_ctx(device, mixed):
             logits = model(x)
-        sync(device)
+            sync(device)
         t["fwd_ms"] = (clock() - t0) * 1e3
         t["step_ms"] = t["fwd_ms"]
         return t
@@ -87,11 +88,11 @@ def run_step(model, optimizer, x, y, mode: str, mixed: str | None, device: str, 
     with nvtx_range("forward", nvtx), autocast_ctx(device, mixed):
         logits = model(x)
         loss = cross_entropy(logits.view(-1, logits.shape[-1]), y.view(-1))
-    sync(device)
+        sync(device)
     t1 = clock()
     with nvtx_range("backward", nvtx):
         loss.backward()
-    sync(device)
+        sync(device)
     t2 = clock()
     t["fwd_ms"] = (t1 - t0) * 1e3
     t["bwd_ms"] = (t2 - t1) * 1e3
@@ -99,7 +100,7 @@ def run_step(model, optimizer, x, y, mode: str, mixed: str | None, device: str, 
     if mode == "train_step":
         with nvtx_range("optimizer_step", nvtx):
             optimizer.step()
-        sync(device)
+            sync(device)
         t3 = clock()
         t["opt_ms"] = (t3 - t2) * 1e3
         t["step_ms"] = (t3 - t0) * 1e3

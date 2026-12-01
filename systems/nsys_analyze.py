@@ -31,15 +31,28 @@ def _columns(con, table: str) -> set[str]:
     return {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
 
 
+GENERIC = {"gpu_kernel_impl", "gpu_kernel_impl_nocast", "launch_kernel", "launch_vectorized_kernel",
+           "gpu_kernel", "gpu_kernel_with_scalars", "opmath_gpu_kernel_with_scalars", "opmath_symmetric_gpu_kernel_with_scalars"}
+
+
 def kernel_label(short: str | None, demangled: str | None) -> str:
     short = short or ""
     dem = demangled or short
-    if MATMUL_PAT.search(short) or MATMUL_PAT.search(dem):
-        return short or dem[:80]
-    # elementwise / reduction kernels: append the functor that says which op it is
-    hits = re.findall(r"([A-Za-z0-9_]+(?:_kernel_cuda|_kernel_impl|Functor|Ops|_functor))", dem)
-    hits = [h for h in hits if h != short]
-    tag = f" [{hits[0]}]" if hits else ""
+    if MATMUL_PAT.search(short):
+        return short
+    if MATMUL_PAT.search(dem):  # noqa: SIM102
+        # e.g. "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1>(T1::Params)"
+        m = re.search(r"<\s*([A-Za-z0-9_]*(?:gemm|GEMM|Gemm)[A-Za-z0-9_]*)", dem)
+        inner = m.group(1) if m else "gemm"
+        return f"{short or 'kernel'}<{inner}>"
+    # elementwise / reduction kernels: append the most specific functor that says which op it is
+    hits = re.findall(r"([A-Za-z0-9_]*(?:_kernel_cuda|_kernel_impl|Functor_[a-z]+|Functor|Ops|_functor|_kernel))", dem)
+    hits = [h for h in hits if h != short and h not in GENERIC]
+    pref = [h for h in hits if h.endswith(("_kernel_cuda", "Functor", "_functor", "Ops"))]
+    wrappers = {"BinaryFunctor", "AUnaryFunctor", "BUnaryFunctor", "UnaryFunctor"}
+    inner = [h for h in pref if h not in wrappers]
+    pick = (inner[-1:] or pref[-1:] or hits[:1] or [None])[0]  # the innermost op is named last
+    tag = f" [{pick}]" if pick else ""
     return (short or dem[:80]) + tag
 
 
