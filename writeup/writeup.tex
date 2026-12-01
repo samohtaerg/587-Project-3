@@ -54,8 +54,9 @@ attention with a FlashAttention-2 kernel written in Triton. Five observations or
   \item \emph{Mixed precision pays off only at scale.} BF16 autocast makes every phase 6--17\% slower at $T=128$
         and up to $2.4\times$ faster at $T=1024$.
   \item \emph{Attention memory is quadratic, and FlashAttention removes it.} Eager attention stores two
-        $N\times N$ matrices for the backward pass (16\,GiB at $N=16{,}384$, batch 8). The Triton kernel stores
-        only the output and one logsumexp value per query.
+        $N\times N$ matrices for the backward pass (16\,GiB at $N=16{,}384$, batch 8). Our Triton FlashAttention-2
+        stores only the output and one logsumexp value per query, and at $N=65{,}536$ in BF16 it runs the forward
+        pass $21\times$ and forward plus backward $10\times$ faster than PyTorch attention.
 \end{enumerate}
 
 \paragraph{Setup and notation.} All runs use one NVIDIA H200 (141\,GB), PyTorch~2.6 and Triton~3.2. FP32 matrix
@@ -116,9 +117,12 @@ Tables~\ref{tab:nsys_kernels_forward}--\ref{tab:nsys_kernels_forward_backward} l
 \tab{nsys}
 \tab{nsys_top}
 
-\ans{(a)} \AutoNsysA{} The NVTX forward range agrees with the Python timer, since both bracket the same work and
-end with a synchronization. The kernel time measures how long the GPU computes; it falls short of the wall time
-for the small model at short context, where the GPU waits for the CPU between kernels.
+\ans{(a)} \AutoNsysA{} When the GPU is the bottleneck the two measurements agree: for the medium model at
+$T=1024$ the NVTX range lasts 120.5\,ms against 119.7\,ms from the Python timer, and the GPU is busy for 116.9\,ms
+of it (Table~\ref{tab:nsys}). When the CPU is the bottleneck (small model, $T\le512$), the range is about 30\%
+longer under the profiler than under the Python timer, because nsys adds a little CPU time to every CUDA call it
+traces, and here CPU time is what sets the pace. The GPU-busy column shows the same regime from the other side:
+at $T=128$ the GPU computes for 5.4\,ms of a 21.5\,ms forward pass.
 
 \ans{(b)} \AutoNsysB{} All the large kernels are FP32 GEMMs using fused multiply-add (\texttt{ffma},
 \texttt{simt\_sgemm} in their names), since TF32 tensor cores are off. A forward pass runs nine matrix
@@ -134,9 +138,10 @@ exponential and sum of the softmax, the causal-mask \texttt{where}, the multipli
 and the copies made by \texttt{rearrange}. Each one reads and writes a whole activation tensor while performing one
 or two operations per element.
 
-\ans{(d)} \AutoNsysD{} The backward pass is about as GEMM-heavy as the forward pass, so the drop comes from the
-optimizer: the provided AdamW launches 15 elementwise kernels per parameter tensor, over 111 tensors, with no
-matrix multiplication at all (Table~\ref{tab:nsys_kernels_optimizer_step}). Two of the 15 are fill kernels from
+\ans{(d)} \AutoNsysD{} Across all profiles the GEMM share is 64--79\% in the forward pass and 52--66\% over a
+training step. The backward pass is about as GEMM-heavy as the forward pass, so the drop comes from the
+optimizer: the provided AdamW launches 16 elementwise kernels per parameter tensor, over 111 tensors, with no
+matrix multiplication at all (Table~\ref{tab:nsys_kernels_optimizer_step}). Two of the 16 are fill kernels from
 \texttt{zeros\_like} calls that run at every step, because they appear as default arguments of
 \texttt{state.get}.
 
@@ -278,10 +283,12 @@ shape. The compiler fuses the chain of softmax kernels into a few Triton kernels
 round trips through memory. The two matrix products still go to cuBLAS, and the $N\times N$ matrix is still
 materialized.
 
-\ans{(b)} Table~\ref{tab:compile_model} compares the vanilla and compiled models. Compilation fuses the elementwise
-chains of RMSNorm, SwiGLU, RoPE and softmax, and it cuts the number of kernel launches, which matters most in the
-CPU-bound regime of the small model. The training step gains less in relative terms: the backward matrix
-multiplications are unchanged, and the AdamW step runs outside the compiled module.
+\ans{(b)} Compiling the whole model speeds up the forward pass by $1.3$--$4.0\times$ and the full training step
+by $1.2$--$2.0\times$ (Table~\ref{tab:compile_model}). The largest gains occur at $T=128$ ($4.0\times$ for the small
+model, $2.8\times$ for the medium one), where the vanilla model is CPU-bound: fusing the elementwise chains of
+RMSNorm, SwiGLU, RoPE and softmax into a few Triton kernels removes most kernel launches. At $T\ge512$ the gain
+settles at $1.3$--$1.4\times$, the saving from fewer passes over memory. The training step gains less because the
+backward matrix multiplications are unchanged and the AdamW step runs outside the compiled module.
 
 \tab{compile_model}
 
@@ -328,8 +335,24 @@ needs no atomic additions and keeps memory linear in $N$.
 \texttt{systems/bench\_flash.py} times, with \texttt{triton.testing.do\_bench}, the forward pass, the backward pass and
 both together, for batch 1 with causal masking, $N=2^7,\dots,2^{16}$, $d=2^4,\dots,2^7$, in BF16 and FP32. It
 compares PyTorch attention, FlashAttention-2 with the compiled PyTorch backward, and FlashAttention-2 with the Triton
-backward (Tables~\ref{tab:flash_bf16} and \ref{tab:flash_fp32}, Figure~\ref{fig:flash}; OOM marks runs out of
-memory). \AutoFlash
+backward (Tables~\ref{tab:flash_bf16} and \ref{tab:flash_fp32}, Figure~\ref{fig:flash}). \AutoFlash
+
+The advantage grows with sequence length. At $N=65{,}536$ in BF16 with $d=64$, the FlashAttention-2 forward pass
+takes 2.6\,ms against 54.6\,ms for PyTorch ($21\times$), and forward plus backward with the Triton backward takes
+16.5\,ms against 162.7\,ms ($10\times$). The variant with the compiled PyTorch backward is as fast in the forward
+pass, but its backward pass (85\,ms) is nearly as slow as PyTorch's (108\,ms), because it still materializes
+$N\times N$ matrices; the backward pass is where tiling pays off most. With batch 1 nothing ran out of memory on
+the 141\,GB GPU, even PyTorch at $N=65{,}536$.
+
+At short sequences ($N\le1024$) every implementation takes under 0.65\,ms and launch overhead dominates;
+FlashAttention-2 still wins the forward pass because it is one kernel (0.009\,ms against 0.065\,ms at $N=128$). The
+exception is FP32 with $d=128$ at $N\le4096$, where our forward kernel is slower than PyTorch (0.17 against
+0.08\,ms at $N=1024$). In FP32 the tiles must shrink to $64\times32$ to fit in shared memory, and with batch 1 the
+launch grid has only $N/B_q=16$ program instances at $N=1024$, far fewer than the 132 streaming multiprocessors of
+the GPU, while cuBLAS spreads a matrix product over all of them. Splitting the key dimension across program
+instances would recover this parallelism. Finally, BF16 runs our kernel about $4\times$ faster than FP32 at long
+sequences (2.6 against 10.2\,ms at $N=65{,}536$, $d=64$): \texttt{tl.dot} uses BF16 tensor cores for BF16 inputs and
+TF32 for FP32 inputs.
 
 \begin{figure}[ht]\centering\fig{figures/flash_latency.png}{0.95}
 \caption{Forward plus backward latency at $d=64$.}\label{fig:flash}\end{figure}

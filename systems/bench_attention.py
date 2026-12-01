@@ -42,7 +42,11 @@ def bench_one(fn, d: int, n: int, n_iters: int, n_warmup: int, device: str) -> d
     dout = torch.randn(BATCH, n, d, device=device)
     clock = timeit.default_timer
 
+    # Warm up both modes that are timed: torch.compile builds a separate graph for no_grad,
+    # and that compilation must not land inside the timed forward passes.
     for _ in range(n_warmup):
+        with torch.no_grad():
+            fn(q, k, v)
         out = fn(q, k, v)
         out.backward(dout)
         q.grad = k.grad = v.grad = None
