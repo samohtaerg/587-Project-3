@@ -1,0 +1,22 @@
+==================== 00_setup (Mon Nov 30 23:53:57 EST 2026) ====================
+00_setup: ok -- log in logs/00_setup.log
+==================== 01_tests (Mon Nov 30 23:54:35 EST 2026) ====================
+01_tests: ok -- log in logs/01_tests.log
+==================== 02_e2e_benchmark (Mon Nov 30 23:56:21 EST 2026) ====================
+02_e2e_benchmark: ok -- log in logs/02_e2e_benchmark.log
+==================== 03_nsys (Tue Dec  1 00:21:15 EST 2026) ====================
+03_nsys: ok -- log in logs/03_nsys.log
+==================== 06_attention_bench (Tue Dec  1 00:25:15 EST 2026) ====================
+06_attention_bench: ok -- log in logs/06_attention_bench.log
+==================== 07_flash_bench (Tue Dec  1 00:29:09 EST 2026) ====================
+07_flash_bench: ok -- log in logs/07_flash_bench.log
+==================== 08_tables_writeup (Tue Dec  1 00:37:13 EST 2026) ====================
+08_tables_writeup: ok -- log in logs/08_tables_writeup.log
+==================== summary ====================
+00_setup: ok (38s)
+01_tests: ok (106s)
+02_e2e_benchmark: ok (1494s)
+03_nsys: ok (240s)
+06_attention_bench: ok (234s)
+07_flash_bench: ok (484s)
+08_tables_writeup: ok (40s)

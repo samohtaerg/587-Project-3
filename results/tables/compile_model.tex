@@ -2,18 +2,18 @@
 \centering
 \small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
-\begin{tabular}{llllll}
+\begin{tabular}{llllllll}
 \toprule
-size & context & forward vanilla (ms) & forward compiled (ms) & fwd+bwd+opt vanilla (ms) & fwd+bwd+opt compiled (ms) \\
+size & context & forward vanilla (ms) & forward compiled (ms) & fwd+bwd+opt vanilla (ms) & fwd+bwd+opt compiled (ms) & speed-up fwd & speed-up step \\
 \midrule
-small & 128 & 18.49 $\pm$ 0.06 & -- & 57.52 $\pm$ 0.19 & -- \\
-small & 256 & 18.93 $\pm$ 0.31 & -- & 57.87 $\pm$ 0.12 & -- \\
-small & 512 & 20.26 $\pm$ 0.25 & -- & 74.99 $\pm$ 0.18 & -- \\
-small & 1024 & 41.66 $\pm$ 0.02 & -- & 138.67 $\pm$ 0.25 & -- \\
-medium & 128 & 36.85 $\pm$ 0.08 & -- & 112.50 $\pm$ 0.18 & -- \\
-medium & 256 & 36.74 $\pm$ 0.19 & -- & 127.01 $\pm$ 1.48 & -- \\
-medium & 512 & 54.51 $\pm$ 0.04 & -- & 188.21 $\pm$ 0.15 & -- \\
-medium & 1024 & 118.46 $\pm$ 0.17 & -- & 381.52 $\pm$ 0.12 & -- \\
+small & 128 & 18.23 $\pm$ 0.12 & 4.56 $\pm$ 0.01 & 57.06 $\pm$ 0.37 & 29.21 $\pm$ 0.88 & 4.00x & 1.95x \\
+small & 256 & 18.93 $\pm$ 0.11 & 7.87 $\pm$ 0.01 & 58.51 $\pm$ 1.88 & 38.53 $\pm$ 0.13 & 2.40x & 1.52x \\
+small & 512 & 20.04 $\pm$ 0.04 & 14.62 $\pm$ 0.03 & 73.73 $\pm$ 0.90 & 58.44 $\pm$ 0.12 & 1.37x & 1.26x \\
+small & 1024 & 41.48 $\pm$ 0.04 & 28.88 $\pm$ 0.05 & 138.68 $\pm$ 1.71 & 103.27 $\pm$ 0.08 & 1.44x & 1.34x \\
+medium & 128 & 35.99 $\pm$ 0.14 & 12.96 $\pm$ 0.02 & 111.68 $\pm$ 0.43 & 65.84 $\pm$ 0.10 & 2.78x & 1.70x \\
+medium & 256 & 36.48 $\pm$ 0.21 & 22.32 $\pm$ 0.03 & 125.85 $\pm$ 1.21 & 94.27 $\pm$ 0.13 & 1.63x & 1.33x \\
+medium & 512 & 54.35 $\pm$ 0.05 & 41.81 $\pm$ 0.04 & 188.16 $\pm$ 0.15 & 154.08 $\pm$ 0.34 & 1.30x & 1.22x \\
+medium & 1024 & 117.88 $\pm$ 0.08 & 86.22 $\pm$ 0.06 & 380.32 $\pm$ 0.19 & 291.48 $\pm$ 0.18 & 1.37x & 1.30x \\
 \bottomrule
 \end{tabular}
 }
