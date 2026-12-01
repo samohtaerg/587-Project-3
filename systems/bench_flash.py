@@ -23,7 +23,7 @@ import triton
 
 from basics.model import scaled_dot_product_attention
 
-from .common import append_jsonl, env_info, is_oom
+from .common import append_jsonl, env_info
 from .flash_attention import FlashAttentionTriton, FlashAttentionTritonFull
 
 SEQ_LENS = [2**p for p in range(7, 17)]
@@ -62,7 +62,6 @@ def bench_one(impl: str, n: int, d: int, dtype: torch.dtype, warmup: int, rep: i
         out.backward(do, retain_graph=True)
 
     res["bwd_ms"] = triton.testing.do_bench(bwd, warmup=warmup, rep=rep, grad_to_none=[q, k, v])
-    del out
 
     def fwd_bwd():
         fn(q, k, v).backward(do)
@@ -81,7 +80,6 @@ def main(argv=None):
     p.add_argument("--rep", type=int, default=100, help="do_bench repetition time (ms)")
     p.add_argument("--out", default="results/flash.jsonl")
     args = p.parse_args(argv)
-    assert torch.cuda.is_available(), "this benchmark needs a GPU"
     torch._dynamo.config.cache_size_limit = 256
     if os.path.exists(args.out):
         os.remove(args.out)
@@ -91,11 +89,10 @@ def main(argv=None):
         try:
             bench_one(impl, n, d, DTYPES[dname], args.warmup, args.rep, rec)
             rec["status"] = "ok"
-        except Exception as err:
-            if not is_oom(err):
-                rec["status"] = f"error: {type(err).__name__}: {str(err)[:200]}"
-            else:
-                rec["status"] = "OOM"
+        except RuntimeError as err:  # CUDA OOM; torch.compile re-raises it wrapped
+            if "out of memory" not in str(err):
+                raise
+            rec["status"] = "OOM"
         gc.collect()
         torch.cuda.empty_cache()
         append_jsonl(args.out, rec)

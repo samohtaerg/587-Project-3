@@ -169,7 +169,7 @@ def e2e_tables(w: Writer, res: str):
                 "forward (ms)": status_or(fb, lambda r: pm(r["fwd_ms"], r["fwd_std_ms"])),
                 "backward (ms)": status_or(fb, lambda r: pm(r["bwd_ms"], r["bwd_std_ms"])),
                 "inference forward, no_grad (ms)": status_or(fo, lambda r: pm(r["fwd_ms"], r["fwd_std_ms"])),
-                "optimizer step (ms)": status_or(ts, lambda r: pm(r.get("opt_ms"), r.get("opt_std_ms"))),
+                "optimizer step (ms)": status_or(ts, lambda r: pm(r["opt_ms"], r["opt_std_ms"])),
                 "full train step (ms)": status_or(ts, lambda r: pm(r["step_ms"], r["step_std_ms"])),
             })
     w.table("e2e", pd.DataFrame(out),
@@ -183,7 +183,7 @@ def e2e_tables(w: Writer, res: str):
                 f"{size}: forward {r['fwd_ms']:.1f}$\\pm${r['fwd_std_ms']:.2f}\\,ms, "
                 f"backward {r['bwd_ms']:.1f}$\\pm${r['bwd_std_ms']:.2f}\\,ms"
             )
-    rel = [r["fwd_std_ms"] / r["fwd_ms"] for r in rows if ok(r) and r.get("fwd_ms") and r.get("fwd_std_ms") is not None]
+    rel = [r["fwd_std_ms"] / r["fwd_ms"] for r in rows if ok(r)]
     if parts:
         txt = "At context length 512 (FP32): " + "; ".join(parts) + "."
         if rel:
@@ -268,8 +268,8 @@ def memory_tables(w: Writer, res: str):
             for mixed, lab in [(None, "FP32"), ("bf16", "BF16")]:
                 fo = find(rows, context_length=ctx, mode="forward", mixed=mixed)
                 ts = find(rows, context_length=ctx, mode="train_step", mixed=mixed)
-                row[f"forward peak {lab} (MiB)"] = status_or(fo, lambda r: num(r.get("peak_mem_mb"), 0))
-                row[f"train step peak {lab} (MiB)"] = status_or(ts, lambda r: num(r.get("peak_mem_mb"), 0))
+                row[f"forward peak {lab} (MiB)"] = status_or(fo, lambda r: num(r["peak_mem_mb"], 0))
+                row[f"train step peak {lab} (MiB)"] = status_or(ts, lambda r: num(r["peak_mem_mb"], 0))
             out.append(row)
         w.table("memory", pd.DataFrame(out),
                 "Peak allocated memory of the small model (torch.cuda.max_memory_allocated during the measured step)")
@@ -291,7 +291,7 @@ def memory_tables(w: Writer, res: str):
     if big:
         lines = []
         for entry in big:
-            if "forward" in entry["name"] and "none" in entry["name"] and entry.get("largest"):
+            if "forward" in entry["name"] and "none" in entry["name"]:
                 top = entry["largest"][0]
                 frames = ", ".join(tt(f) for f in top["frames"][:3])
                 lines.append(f"{tex_escape(entry['name'].replace('snapshot_', ''))}: largest allocation "
@@ -422,38 +422,26 @@ def nsys_tables(w: Writer, res: str):
     e2e = read_jsonl(os.path.join(res, "e2e.jsonl"))
     out, out_k = [], []
     for prof in data:
-        m = re.match(r"(small|medium)_(\d+)", prof["profile"])
-        if not m:
-            continue
-        size, ctx = m.group(1), int(m.group(2))
-        ph = prof.get("phases", {})
-        fwd = ph.get("forward")
-        if fwd is None:
-            continue
-        fb = prof.get("forward_backward", {})
-        ts = prof.get("train_step", {})
-        attn = prof.get("attention", {})
-        py = find(e2e, size=size, context_length=ctx, mode="forward_backward")
-        top_f = fwd["top"][0] if fwd["top"] else {}
-        top_fb = fb.get("top", [{}])[0] if fb.get("top") else {}
+        size, ctx = re.match(r"(small|medium)_(\d+)", prof["profile"]).groups()
+        ctx = int(ctx)
+        fwd, attn = prof["phases"]["forward"], prof["attention"]
         n_layers = MODEL_CONFIGS[size]["num_layers"]
-        softmax = attn.get("computing softmax", {}).get("gpu_ms_per_step")
-        pv = attn.get("final matmul", {}).get("gpu_ms_per_step")
+        py = find(e2e, size=size, context_length=ctx, mode="forward_backward")
         out.append({
             "size": size, "context": ctx,
-            "fwd NVTX range (ms)": num(fwd.get("cpu_wall_ms_per_step")),
-            "fwd GPU busy (ms)": num(fwd.get("gpu_ms_per_step")),
-            "fwd timeit (ms)": num(py["fwd_ms"]) if py and ok(py) else "--",
-            "GEMM % fwd": num(100 * fwd.get("matmul_fraction", float("nan")), 1),
-            "GEMM % train step": num(100 * ts.get("matmul_fraction", float("nan")), 1) if ts else "--",
-            "softmax (ms/layer)": num(softmax / n_layers, 3) if softmax else "--",
-            "PV matmul (ms/layer)": num(pv / n_layers, 3) if pv else "--",
+            "fwd NVTX range (ms)": num(fwd["cpu_wall_ms_per_step"]),
+            "fwd GPU busy (ms)": num(fwd["gpu_ms_per_step"]),
+            "fwd timeit (ms)": num(py["fwd_ms"]),
+            "GEMM % fwd": num(100 * fwd["matmul_fraction"], 1),
+            "GEMM % train step": num(100 * prof["train_step"]["matmul_fraction"], 1),
+            "softmax (ms/layer)": num(attn["computing softmax"]["gpu_ms_per_step"] / n_layers, 3),
+            "PV matmul (ms/layer)": num(attn["final matmul"]["gpu_ms_per_step"] / n_layers, 3),
         })
         out_k.append({
             "size": size, "context": ctx,
-            "top fwd kernel": short_kernel(top_f.get("kernel", "--")),
-            "launches / fwd": num(top_f.get("calls_per_step"), 0),
-            "top fwd+bwd kernel": short_kernel(top_fb.get("kernel", "--")),
+            "top fwd kernel": short_kernel(fwd["top"][0]["kernel"]),
+            "launches / fwd": num(fwd["top"][0]["calls_per_step"], 0),
+            "top fwd+bwd kernel": short_kernel(prof["forward_backward"]["top"][0]["kernel"]),
         })
     out.sort(key=lambda r: (r["size"] != "small", r["context"]))
     out_k.sort(key=lambda r: (r["size"] != "small", r["context"]))
@@ -461,66 +449,52 @@ def nsys_tables(w: Writer, res: str):
             "GEMM % is the share of GPU kernel time spent in matrix multiplication")
     w.table("nsys_top", pd.DataFrame(out_k), "Nsight Systems: the kernel with the most GPU time")
 
-    # Detailed kernel tables for one representative profile
-    rep = next((p for p in data if p["profile"].startswith("small_512")), data[0] if data else None)
-    if rep:
-        for ph_name, ph in list(rep.get("phases", {}).items()) + [("forward_backward", rep.get("forward_backward"))]:
-            if not ph:
-                continue
-            df = pd.DataFrame([
-                {"kernel": short_kernel(t["kernel"])[:90], "ms / step": num(t["ms_per_step"], 3),
-                 "calls / step": num(t["calls_per_step"], 0), "% of phase": num(t["pct"], 1),
-                 "matmul": "yes" if t["matmul"] else ""}
-                for t in ph["top"]
-            ])
-            w.table(f"nsys_kernels_{ph_name}", df,
-                    f"Top CUDA kernels in the {ph_name.replace('_', ' ')} phase ({rep['profile'].split('.')[0]})")
+    # Detailed kernel tables and the quoted numbers come from one representative profile.
+    rep = next(p for p in data if p["profile"].startswith("small_512"))
+    name = tex_escape(rep["profile"].split(".")[0])
+    phases = dict(rep["phases"], forward_backward=rep["forward_backward"])
+    for ph_name, ph in phases.items():
+        df = pd.DataFrame([
+            {"kernel": short_kernel(t["kernel"])[:90], "ms / step": num(t["ms_per_step"], 3),
+             "calls / step": num(t["calls_per_step"], 0), "% of phase": num(t["pct"], 1),
+             "matmul": "yes" if t["matmul"] else ""}
+            for t in ph["top"]
+        ])
+        w.table(f"nsys_kernels_{ph_name}", df,
+                f"Top CUDA kernels in the {ph_name.replace('_', ' ')} phase ({rep['profile'].split('.')[0]})")
 
-        fwd = rep["phases"].get("forward", {})
-        fb = rep.get("forward_backward", {})
-        ts = rep.get("train_step", {})
-        m = re.match(r"(small|medium)_(\d+)", rep["profile"])
-        if fwd and m:
-            py = find(e2e, size=m.group(1), context_length=int(m.group(2)), mode="forward_backward")
-            txt = (f"For {tex_escape(rep['profile'].split('.')[0])}, the forward NVTX range lasts "
-                   f"{fwd['cpu_wall_ms_per_step']:.2f}\\,ms per step and its kernels occupy the GPU for "
-                   f"{fwd['gpu_ms_per_step']:.2f}\\,ms")
-            if py and ok(py):
-                txt += f"; the Python timer measured {py['fwd_ms']:.2f}\\,ms for the same configuration"
-            w.macro("AutoNsysA", txt + ".")
-        if fwd.get("top"):
-            t = fwd["top"][0]
-            txt = (f"For {tex_escape(rep['profile'].split('.')[0])}, the kernel with the most forward-pass GPU time is "
-                   f"{tt(t['kernel'][:70])} ({t['pct']:.0f}\\% of forward kernel time, "
-                   f"{t['calls_per_step']:.0f} launches per forward pass).")
-            if fb.get("top"):
-                t2 = fb["top"][0]
-                same = "the same kernel" if t2["kernel"] == t["kernel"] else "a different kernel"
-                txt += (f" Over forward+backward the top kernel is {tt(t2['kernel'][:70])} "
-                        f"({t2['pct']:.0f}\\%), {same}.")
-            w.macro("AutoNsysB", txt)
-        if fwd.get("non_matmul_top"):
-            items = ", ".join(f"{tt(k['kernel'][:60])} ({k['pct']:.1f}\\%)" for k in fwd["non_matmul_top"][:5])
-            w.macro("AutoNsysC", f"Largest non-matmul kernels in the forward pass ({tex_escape(rep['profile'].split('.')[0])}): {items}.")
-        if fwd and ts:
-            w.macro("AutoNsysD",
-                    f"Matmul share of GPU kernel time: {100*fwd['matmul_fraction']:.1f}\\% in the forward pass vs.\\ "
-                    f"{100*ts['matmul_fraction']:.1f}\\% over a full training step "
-                    f"(optimizer step alone: {rep['phases'].get('optimizer_step', {}).get('gpu_ms_per_step', float('nan')):.2f}\\,ms of GPU time per step).")
-        attn = rep.get("attention", {})
-        if attn.get("computing softmax") and attn.get("final matmul"):
-            size = "small" if rep["profile"].startswith("small") else "medium"
-            cfg = MODEL_CONFIGS[size]
-            nl = cfg["num_layers"]
-            d_head = cfg["d_model"] // cfg["num_heads"]
-            sm = attn["computing softmax"]["gpu_ms_per_step"] / nl
-            pv = attn["final matmul"]["gpu_ms_per_step"] / nl
-            sc = attn.get("computing attention scores", {}).get("gpu_ms_per_step", float("nan")) / nl
-            w.macro("AutoNsysE",
-                    f"In {tex_escape(rep['profile'].split('.')[0])}, per layer the softmax takes {sm:.3f}\\,ms of GPU time and the "
-                    f"$PV$ matmul {pv:.3f}\\,ms (the score range, $QK^\\top$ plus scaling and masking, takes {sc:.3f}\\,ms). "
-                    f"The softmax is thus {sm/pv:.1f}$\\times$ slower than the $PV$ matmul while performing "
-                    f"$2d_h/5 \\approx {2*d_head/5:.0f}\\times$ fewer FLOPs.")
+    fwd, fb, ts, attn = rep["phases"]["forward"], rep["forward_backward"], rep["train_step"], rep["attention"]
+    py = find(e2e, size="small", context_length=512, mode="forward_backward")
+    w.macro("AutoNsysA",
+            f"For {name}, the forward NVTX range lasts {fwd['cpu_wall_ms_per_step']:.2f}\\,ms per step and its kernels "
+            f"occupy the GPU for {fwd['gpu_ms_per_step']:.2f}\\,ms; the Python timer measured {py['fwd_ms']:.2f}\\,ms "
+            f"for the same configuration.")
+
+    t, t2 = fwd["top"][0], fb["top"][0]
+    same = "the same kernel" if t2["kernel"] == t["kernel"] else "a different kernel"
+    w.macro("AutoNsysB",
+            f"For {name}, the kernel with the most forward-pass GPU time is {tt(t['kernel'])} ({t['pct']:.0f}\\% of "
+            f"forward kernel time, {t['calls_per_step']:.0f} launches per forward pass). Over forward+backward the top "
+            f"kernel is {tt(t2['kernel'])} ({t2['pct']:.0f}\\%), {same}.")
+
+    items = ", ".join(f"{tt(k['kernel'])} ({k['pct']:.1f}\\%)" for k in fwd["non_matmul_top"][:5])
+    w.macro("AutoNsysC", f"Largest non-matmul kernels in the forward pass ({name}): {items}.")
+
+    w.macro("AutoNsysD",
+            f"Matmul share of GPU kernel time: {100*fwd['matmul_fraction']:.1f}\\% in the forward pass vs.\\ "
+            f"{100*ts['matmul_fraction']:.1f}\\% over a full training step (optimizer step alone: "
+            f"{rep['phases']['optimizer_step']['gpu_ms_per_step']:.2f}\\,ms of GPU time per step).")
+
+    cfg = MODEL_CONFIGS["small"]
+    nl, d_head = cfg["num_layers"], cfg["d_model"] // cfg["num_heads"]
+    sm = attn["computing softmax"]["gpu_ms_per_step"] / nl
+    pv = attn["final matmul"]["gpu_ms_per_step"] / nl
+    sc = attn["computing attention scores"]["gpu_ms_per_step"] / nl
+    w.macro("AutoNsysE",
+            f"In {name}, per layer the softmax takes {sm:.3f}\\,ms of GPU time and the $PV$ matmul {pv:.3f}\\,ms "
+            f"(the score range, $QK^\\top$ plus scaling and masking, takes {sc:.3f}\\,ms). The softmax is thus "
+            f"{sm/pv:.1f}$\\times$ slower than the $PV$ matmul while performing $2d_h/5 \\approx {2*d_head/5:.0f}\\times$ "
+            f"fewer FLOPs.")
 
 
 def mixed_precision_macros(w: Writer, res: str):
@@ -566,10 +540,7 @@ def main(argv=None):
     w = Writer(args.out)
     for fn in (e2e_tables, warmup_tables, mixed_tables, memory_tables, attention_tables, compile_tables,
                flash_tables, nsys_tables, mixed_precision_macros, tests_macro):
-        try:
-            fn(w, args.results)
-        except Exception as err:  # keep going: one broken input should not block the other tables
-            print(f"[make_tables] {fn.__name__} failed: {type(err).__name__}: {err}")
+        fn(w, args.results)
     residual_stream_table(w)
     w.finish()
     print(f"wrote tables to {args.out}")

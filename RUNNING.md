@@ -21,14 +21,12 @@ It runs, in order (each step logs to `logs/<step>.log`; a failing step does not 
 | 03 | `03_nsys.sh` | `results/nsys/*` (`.nsys-rep`, `.sqlite`, `summary.json`) | nsys_profile |
 | 06 | `06_attention_bench.sh` | `results/attention.jsonl` | pytorch_attention, torch_compile (a) |
 | 07 | `07_flash_bench.sh` | `results/flash.jsonl` | flash_benchmarking |
-| 08 | `08_tables_writeup.sh` | `results/tables/*`, `results/figures/*`, `writeup/writeup.pdf` | all |
+| 08 | `08_tables_writeup.sh` | `results/tables/*`, `results/figures/*` (read by `writeup/writeup.tex`) | all |
 
 Run a subset with `ONLY="02 08" bash scripts/run_all.sh`, skip with `SKIP="03"`.
-`nsys` must be on `PATH` for step 03 (e.g. `module load cuda` / `nsight-systems` on the cluster).
 
-`writeup/writeup.tex` pulls every measured number from `results/tables/` (tables plus `autotext.tex`);
-anything not yet run shows a red "[not run yet]" marker. If the cluster has no LaTeX, copy `writeup/` and
-`results/` to a machine that has it (or Overleaf) and build `writeup.tex` there.
+`writeup/writeup.tex` pulls every measured number from `results/tables/` (tables plus `autotext.tex`).
+Torch has no LaTeX: build `writeup.tex` locally or on Overleaf together with `results/`.
 
 Then `bash test_and_make_submission.sh` builds `code.zip`.
 

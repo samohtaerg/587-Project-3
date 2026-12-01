@@ -8,16 +8,15 @@ export PYTHONUNBUFFERED=1
 
 # Keep the (multi-GB) environment and caches on /scratch, out of the home quota.
 SCRATCH_DIR="/scratch/$USER"
-[ -d "$SCRATCH_DIR" ] || SCRATCH_DIR="$REPO_ROOT/.scratch"
 export UV_CACHE_DIR="$SCRATCH_DIR/.cache/uv"
 export UV_PYTHON_INSTALL_DIR="$SCRATCH_DIR/.local/share/uv/python"
 export UV_PROJECT_ENVIRONMENT="$SCRATCH_DIR/venvs/cse587-a3"
-# Triton and torch.compile build C extensions: they need Python.h, which uv-managed Pythons ship
-# and the system /usr/bin/python3.12 on Torch does not.
+# Triton and torch.compile build C extensions against Python.h, which uv-managed Pythons ship
+# and the system /usr/bin/python3.12 on Torch lacks.
 export UV_PYTHON_PREFERENCE=only-managed
 export TRITON_CACHE_DIR="$SCRATCH_DIR/.cache/triton"
 export PATH="$HOME/.local/bin:$PATH"
-# Inside a Slurm job the environment is already installed: never touch the network there.
+# Inside a Slurm job the environment is already installed, so uv stays offline.
 [ -n "${SLURM_JOB_ID:-}" ] && export UV_OFFLINE=1
 
 PY=(uv run --frozen python)

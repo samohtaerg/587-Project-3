@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import itertools
-import json
 import os
 import subprocess
 import sys
@@ -77,12 +76,7 @@ def main(argv=None):
         cmd = [sys.executable, "-m", "systems.benchmark", *_to_argv(cfg), "--output", out, "--tag", args.sweep]
         cmd += args.extra
         print(">>>", " ".join(cmd), flush=True)
-        proc = subprocess.run(cmd)
-        if proc.returncode != 0:
-            # A crash that is not a caught OOM (for example a CUDA error raised outside the try block).
-            rec = dict(cfg, status=f"error(rc={proc.returncode})", tag=args.sweep)
-            with open(out, "a") as f:
-                f.write(json.dumps(rec) + "\n")
+        subprocess.run(cmd)
 
 
 if __name__ == "__main__":

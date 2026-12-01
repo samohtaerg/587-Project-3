@@ -104,11 +104,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     for fn in (flash_figure, attention_figure, mixed_figure):
-        try:
-            fn(args.results, args.out)
-        except Exception as err:
-            print(f"[plot_results] {fn.__name__} failed: {err}")
-
+        fn(args.results, args.out)
 
 if __name__ == "__main__":
     main()

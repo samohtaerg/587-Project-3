@@ -19,7 +19,7 @@ import torch
 
 from basics.model import scaled_dot_product_attention
 
-from .common import append_jsonl, env_info, is_oom, mean_std
+from .common import append_jsonl, env_info, mean_std
 
 D_MODELS = [16, 32, 64, 128]
 # the handout's grid, plus 32768 to locate the out-of-memory point on a 141 GB H200
@@ -85,7 +85,6 @@ def main(argv=None):
     p.add_argument("--warmup", type=int, default=5)
     p.add_argument("--out", default="results/attention.jsonl")
     args = p.parse_args(argv)
-    assert torch.cuda.is_available(), "this benchmark needs a GPU"
     if os.path.exists(args.out):
         os.remove(args.out)
 
@@ -97,8 +96,8 @@ def main(argv=None):
             try:
                 rec.update(bench_one(fn, d, n, args.iters, args.warmup, "cuda"))
                 rec["status"] = "ok"
-            except Exception as err:
-                if not is_oom(err):
+            except RuntimeError as err:  # CUDA OOM; torch.compile re-raises it wrapped
+                if "out of memory" not in str(err):
                     raise
                 rec["status"] = "OOM"
             gc.collect()

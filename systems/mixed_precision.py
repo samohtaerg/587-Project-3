@@ -87,7 +87,7 @@ def main(argv=None):
     p.add_argument("--out", default="results/mixed_precision.json")
     args = p.parse_args(argv)
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cuda"
     res = {"device": device, "accumulation": accumulation_experiment()}
     res["toy_fp16"] = toy_dtypes(device, torch.float16)
     res["toy_bf16"] = toy_dtypes(device, torch.bfloat16)
