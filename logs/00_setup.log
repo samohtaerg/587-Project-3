@@ -1,4 +1,4 @@
-Mon Nov 30 21:13:41 2026       
+Mon Nov 30 23:53:57 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 610.43.02              KMD Version: 610.43.02     CUDA UMD Version: 13.3     |
 +-----------------------------------------+------------------------+----------------------+
@@ -6,8 +6,8 @@ Mon Nov 30 21:13:41 2026
 | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
-|   0  NVIDIA H200                    On  |   00000000:44:00.0 Off |                    0 |
-| N/A   23C    P0             77W /  700W |       0MiB / 143771MiB |      0%      Default |
+|   0  NVIDIA H200                    On  |   00000000:90:00.0 Off |                    0 |
+| N/A   22C    P0             75W /  700W |       0MiB / 143771MiB |      0%      Default |
 |                                         |                        |             Disabled |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -18,9 +18,5 @@ Mon Nov 30 21:13:41 2026
 |=========================================================================================|
 |  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
-Using CPython 3.12.15 interpreter at: /usr/bin/python3.12
-Removed virtual environment at: /scratch/ac10374/venvs/cse587-a3
-Creating virtual environment at: /scratch/ac10374/venvs/cse587-a3
-Installed 75 packages in 2m 21s
 torch 2.6.0+cu124 | triton 3.2.0 | cuda True | NVIDIA H200
 NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0

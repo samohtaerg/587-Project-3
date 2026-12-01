@@ -49,204 +49,205 @@
 
 | d | seq len | fwd eager (ms) | bwd eager (ms) | mem before bwd eager (MiB) | fwd compiled (ms) | bwd compiled (ms) | mem before bwd compiled (MiB) |
 |---|---|---|---|---|---|---|---|
-| 16 | 256 | 0.121 | 0.383 | 69 | -- | -- | -- |
-| 16 | 1024 | 0.205 | 0.528 | 131 | -- | -- | -- |
-| 16 | 4096 | 2.138 | 5.019 | 1098 | -- | -- | -- |
-| 16 | 8192 | 8.603 | 19.679 | 4181 | -- | -- | -- |
-| 16 | 16384 | 33.273 | 77.225 | 16490 | -- | -- | -- |
-| 32 | 256 | 0.120 | 0.390 | 69 | -- | -- | -- |
-| 32 | 1024 | 0.215 | 0.535 | 133 | -- | -- | -- |
-| 32 | 4096 | 2.220 | 5.104 | 1108 | -- | -- | -- |
-| 32 | 8192 | 8.941 | 19.989 | 4201 | -- | -- | -- |
-| 32 | 16384 | 34.559 | 78.427 | 16530 | -- | -- | -- |
-| 64 | 256 | 0.117 | 0.371 | 71 | -- | -- | -- |
-| 64 | 1024 | 0.237 | 0.546 | 138 | -- | -- | -- |
-| 64 | 4096 | 2.508 | 5.637 | 1128 | -- | -- | -- |
-| 64 | 8192 | 10.171 | 22.357 | 4241 | -- | -- | -- |
-| 64 | 16384 | 39.906 | 88.295 | 16610 | -- | -- | -- |
-| 128 | 256 | 0.120 | 0.393 | 73 | -- | -- | -- |
-| 128 | 1024 | 0.277 | 0.630 | 148 | -- | -- | -- |
-| 128 | 4096 | 3.117 | 6.862 | 1168 | -- | -- | -- |
-| 128 | 8192 | 12.466 | 26.802 | 4321 | -- | -- | -- |
-| 128 | 16384 | 48.895 | 105.982 | 16770 | -- | -- | -- |
+| 16 | 256 | 0.120 | 0.392 | 69 | 6.354 | 0.274 | 69 |
+| 16 | 1024 | 0.204 | 0.532 | 131 | 5.810 | 0.325 | 131 |
+| 16 | 4096 | 2.126 | 5.016 | 1098 | 5.759 | 2.155 | 1098 |
+| 16 | 8192 | 8.553 | 19.632 | 4181 | 9.502 | 8.169 | 4181 |
+| 16 | 16384 | 33.089 | 76.919 | 16490 | 30.313 | 31.887 | 16490 |
+| 32 | 256 | 0.118 | 0.401 | 69 | 4.877 | 0.269 | 69 |
+| 32 | 1024 | 0.213 | 0.539 | 133 | 5.261 | 0.343 | 133 |
+| 32 | 4096 | 2.211 | 5.103 | 1108 | 7.239 | 2.239 | 1108 |
+| 32 | 8192 | 8.887 | 19.940 | 4201 | 8.815 | 8.544 | 4201 |
+| 32 | 16384 | 34.338 | 78.117 | 16530 | 25.863 | 33.538 | 16530 |
+| 64 | 256 | 0.118 | 0.403 | 71 | 6.068 | 0.279 | 71 |
+| 64 | 1024 | 0.235 | 0.546 | 138 | 5.829 | 0.363 | 138 |
+| 64 | 4096 | 2.498 | 5.632 | 1128 | 6.942 | 2.767 | 1128 |
+| 64 | 8192 | 10.118 | 22.299 | 4241 | 10.126 | 10.865 | 4241 |
+| 64 | 16384 | 39.727 | 87.985 | 16610 | 31.583 | 43.379 | 16610 |
+| 128 | 256 | 0.118 | 0.401 | 73 | 5.016 | 0.274 | 73 |
+| 128 | 1024 | 0.275 | 0.627 | 148 | 4.947 | 0.440 | 148 |
+| 128 | 4096 | 3.105 | 6.850 | 1168 | 6.869 | 3.994 | 1168 |
+| 128 | 8192 | 12.416 | 26.731 | 4321 | 12.293 | 15.344 | 4321 |
+| 128 | 16384 | 48.602 | 105.662 | 16770 | 38.951 | 60.894 | 16770 |
 
 ### Vanilla vs. torch.compile'd Transformer (FP32, batch 4)
 
-| size | context | forward vanilla (ms) | forward compiled (ms) | fwd+bwd+opt vanilla (ms) | fwd+bwd+opt compiled (ms) |
-|---|---|---|---|---|---|
-| small | 128 | 18.49 ± 0.06 | -- | 57.52 ± 0.19 | -- |
-| small | 256 | 18.93 ± 0.31 | -- | 57.87 ± 0.12 | -- |
-| small | 512 | 20.26 ± 0.25 | -- | 74.99 ± 0.18 | -- |
-| small | 1024 | 41.66 ± 0.02 | -- | 138.67 ± 0.25 | -- |
-| medium | 128 | 36.85 ± 0.08 | -- | 112.50 ± 0.18 | -- |
-| medium | 256 | 36.74 ± 0.19 | -- | 127.01 ± 1.48 | -- |
-| medium | 512 | 54.51 ± 0.04 | -- | 188.21 ± 0.15 | -- |
-| medium | 1024 | 118.46 ± 0.17 | -- | 381.52 ± 0.12 | -- |
+| size | context | forward vanilla (ms) | forward compiled (ms) | fwd+bwd+opt vanilla (ms) | fwd+bwd+opt compiled (ms) | speed-up fwd | speed-up step |
+|---|---|---|---|---|---|---|---|
+| small | 128 | 18.23 ± 0.12 | 4.56 ± 0.01 | 57.06 ± 0.37 | 29.21 ± 0.88 | 4.00x | 1.95x |
+| small | 256 | 18.93 ± 0.11 | 7.87 ± 0.01 | 58.51 ± 1.88 | 38.53 ± 0.13 | 2.40x | 1.52x |
+| small | 512 | 20.04 ± 0.04 | 14.62 ± 0.03 | 73.73 ± 0.90 | 58.44 ± 0.12 | 1.37x | 1.26x |
+| small | 1024 | 41.48 ± 0.04 | 28.88 ± 0.05 | 138.68 ± 1.71 | 103.27 ± 0.08 | 1.44x | 1.34x |
+| medium | 128 | 35.99 ± 0.14 | 12.96 ± 0.02 | 111.68 ± 0.43 | 65.84 ± 0.10 | 2.78x | 1.70x |
+| medium | 256 | 36.48 ± 0.21 | 22.32 ± 0.03 | 125.85 ± 1.21 | 94.27 ± 0.13 | 1.63x | 1.33x |
+| medium | 512 | 54.35 ± 0.05 | 41.81 ± 0.04 | 188.16 ± 0.15 | 154.08 ± 0.34 | 1.30x | 1.22x |
+| medium | 1024 | 117.88 ± 0.08 | 86.22 ± 0.06 | 380.32 ± 0.19 | 291.48 ± 0.18 | 1.37x | 1.30x |
 
 ### FlashAttention-2 vs. PyTorch attention, BF16, batch 1, causal; latency in ms (triton.testing.do_bench). Torch = PyTorch; FA2 = FA2 (Triton fwd + compiled bwd); FA2-full = FA2 (Triton fwd+bwd)
 
 | d | seq len | Torch fwd | Torch bwd | Torch fwd+bwd | FA2 fwd | FA2 bwd | FA2 fwd+bwd | FA2-full fwd | FA2-full bwd | FA2-full fwd+bwd |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16 | 128 | err | err | err | err | err | err | err | err | err |
-| 16 | 256 | err | err | err | err | err | err | err | err | err |
-| 16 | 512 | err | err | err | err | err | err | err | err | err |
-| 16 | 1024 | err | err | err | err | err | err | err | err | err |
-| 16 | 2048 | err | err | err | err | err | err | err | err | err |
-| 16 | 4096 | err | err | err | err | err | err | err | err | err |
-| 16 | 8192 | err | err | err | err | err | err | err | err | err |
-| 16 | 16384 | err | err | err | err | err | err | err | err | err |
-| 16 | 32768 | err | err | err | err | err | err | err | err | err |
-| 16 | 65536 | err | err | err | err | err | err | err | err | err |
-| 32 | 128 | err | err | err | err | err | err | err | err | err |
-| 32 | 256 | err | err | err | err | err | err | err | err | err |
-| 32 | 512 | err | err | err | err | err | err | err | err | err |
-| 32 | 1024 | err | err | err | err | err | err | err | err | err |
-| 32 | 2048 | err | err | err | err | err | err | err | err | err |
-| 32 | 4096 | err | err | err | err | err | err | err | err | err |
-| 32 | 8192 | err | err | err | err | err | err | err | err | err |
-| 32 | 16384 | err | err | err | err | err | err | err | err | err |
-| 32 | 32768 | err | err | err | err | err | err | err | err | err |
-| 32 | 65536 | err | err | err | err | err | err | err | err | err |
-| 64 | 128 | err | err | err | err | err | err | err | err | err |
-| 64 | 256 | err | err | err | err | err | err | err | err | err |
-| 64 | 512 | err | err | err | err | err | err | err | err | err |
-| 64 | 1024 | err | err | err | err | err | err | err | err | err |
-| 64 | 2048 | err | err | err | err | err | err | err | err | err |
-| 64 | 4096 | err | err | err | err | err | err | err | err | err |
-| 64 | 8192 | err | err | err | err | err | err | err | err | err |
-| 64 | 16384 | err | err | err | err | err | err | err | err | err |
-| 64 | 32768 | err | err | err | err | err | err | err | err | err |
-| 64 | 65536 | err | err | err | err | err | err | err | err | err |
-| 128 | 128 | err | err | err | err | err | err | err | err | err |
-| 128 | 256 | err | err | err | err | err | err | err | err | err |
-| 128 | 512 | err | err | err | err | err | err | err | err | err |
-| 128 | 1024 | err | err | err | err | err | err | err | err | err |
-| 128 | 2048 | err | err | err | err | err | err | err | err | err |
-| 128 | 4096 | err | err | err | err | err | err | err | err | err |
-| 128 | 8192 | err | err | err | err | err | err | err | err | err |
-| 128 | 16384 | err | err | err | err | err | err | err | err | err |
-| 128 | 32768 | err | err | err | err | err | err | err | err | err |
-| 128 | 65536 | err | err | err | err | err | err | err | err | err |
+| 16 | 128 | 0.065 | 0.297 | 0.554 | 0.008 | 0.207 | 0.311 | 0.009 | 0.161 | 0.296 |
+| 16 | 256 | 0.063 | 0.295 | 0.625 | 0.011 | 0.210 | 0.312 | 0.011 | 0.156 | 0.292 |
+| 16 | 512 | 0.057 | 0.294 | 0.566 | 0.015 | 0.211 | 0.313 | 0.015 | 0.156 | 0.294 |
+| 16 | 1024 | 0.060 | 0.301 | 0.574 | 0.023 | 0.213 | 0.322 | 0.024 | 0.158 | 0.299 |
+| 16 | 2048 | 0.102 | 0.300 | 0.582 | 0.041 | 0.217 | 0.322 | 0.041 | 0.172 | 0.311 |
+| 16 | 4096 | 0.274 | 0.532 | 0.803 | 0.074 | 0.290 | 0.362 | 0.074 | 0.314 | 0.389 |
+| 16 | 8192 | 0.971 | 1.824 | 2.793 | 0.142 | 0.953 | 1.095 | 0.142 | 0.601 | 0.748 |
+| 16 | 16384 | 3.541 | 6.823 | 10.351 | 0.280 | 3.392 | 3.673 | 0.281 | 1.183 | 1.472 |
+| 16 | 32768 | 13.724 | 26.805 | 40.528 | 0.755 | 13.078 | 13.834 | 0.754 | 2.483 | 3.251 |
+| 16 | 65536 | 54.816 | 107.365 | 162.030 | 2.251 | 57.707 | 59.906 | 2.254 | 9.288 | 11.545 |
+| 32 | 128 | 0.064 | 0.301 | 0.564 | 0.009 | 0.210 | 0.316 | 0.009 | 0.160 | 0.311 |
+| 32 | 256 | 0.062 | 0.296 | 0.579 | 0.011 | 0.213 | 0.316 | 0.012 | 0.156 | 0.289 |
+| 32 | 512 | 0.057 | 0.292 | 0.564 | 0.016 | 0.211 | 0.312 | 0.016 | 0.156 | 0.297 |
+| 32 | 1024 | 0.062 | 0.298 | 0.577 | 0.026 | 0.218 | 0.320 | 0.026 | 0.161 | 0.298 |
+| 32 | 2048 | 0.102 | 0.297 | 0.581 | 0.048 | 0.213 | 0.319 | 0.047 | 0.179 | 0.306 |
+| 32 | 4096 | 0.274 | 0.530 | 0.798 | 0.084 | 0.319 | 0.401 | 0.084 | 0.331 | 0.414 |
+| 32 | 8192 | 0.971 | 1.833 | 2.794 | 0.159 | 1.038 | 1.196 | 0.160 | 0.635 | 0.801 |
+| 32 | 16384 | 3.534 | 6.856 | 10.379 | 0.313 | 3.729 | 4.036 | 0.310 | 1.232 | 1.561 |
+| 32 | 32768 | 13.707 | 26.875 | 40.558 | 0.830 | 14.374 | 15.205 | 0.830 | 2.602 | 3.448 |
+| 32 | 65536 | 54.560 | 106.993 | 161.453 | 2.442 | 62.901 | 65.400 | 2.441 | 9.642 | 12.057 |
+| 64 | 128 | 0.065 | 0.302 | 0.583 | 0.009 | 0.214 | 0.323 | 0.009 | 0.162 | 0.302 |
+| 64 | 256 | 0.057 | 0.293 | 0.571 | 0.012 | 0.214 | 0.319 | 0.011 | 0.158 | 0.296 |
+| 64 | 512 | 0.058 | 0.297 | 0.576 | 0.017 | 0.212 | 0.315 | 0.017 | 0.158 | 0.296 |
+| 64 | 1024 | 0.065 | 0.299 | 0.580 | 0.027 | 0.216 | 0.317 | 0.027 | 0.167 | 0.307 |
+| 64 | 2048 | 0.103 | 0.299 | 0.580 | 0.046 | 0.217 | 0.322 | 0.046 | 0.239 | 0.307 |
+| 64 | 4096 | 0.272 | 0.531 | 0.797 | 0.085 | 0.420 | 0.501 | 0.084 | 0.450 | 0.532 |
+| 64 | 8192 | 0.968 | 1.821 | 2.782 | 0.162 | 1.434 | 1.595 | 0.162 | 0.869 | 1.029 |
+| 64 | 16384 | 3.531 | 6.853 | 10.375 | 0.320 | 5.461 | 5.781 | 0.321 | 1.708 | 2.021 |
+| 64 | 32768 | 13.708 | 26.784 | 40.446 | 0.848 | 21.302 | 22.165 | 0.849 | 3.675 | 4.523 |
+| 64 | 65536 | 54.630 | 108.050 | 162.685 | 2.648 | 85.193 | 87.918 | 2.648 | 13.839 | 16.475 |
+| 128 | 128 | 0.058 | 0.284 | 0.560 | 0.014 | 0.211 | 0.316 | 0.014 | 0.159 | 0.303 |
+| 128 | 256 | 0.058 | 0.290 | 0.565 | 0.021 | 0.231 | 0.317 | 0.020 | 0.158 | 0.298 |
+| 128 | 512 | 0.058 | 0.297 | 0.577 | 0.033 | 0.214 | 0.321 | 0.033 | 0.160 | 0.299 |
+| 128 | 1024 | 0.062 | 0.298 | 0.581 | 0.057 | 0.218 | 0.320 | 0.057 | 0.173 | 0.302 |
+| 128 | 2048 | 0.104 | 0.298 | 0.582 | 0.110 | 0.225 | 0.334 | 0.110 | 0.218 | 0.324 |
+| 128 | 4096 | 0.278 | 0.544 | 0.817 | 0.197 | 0.636 | 0.831 | 0.197 | 0.401 | 0.596 |
+| 128 | 8192 | 0.983 | 1.852 | 2.822 | 0.377 | 2.262 | 2.637 | 0.374 | 0.772 | 1.144 |
+| 128 | 16384 | 3.556 | 6.854 | 10.411 | 0.747 | 8.776 | 9.511 | 0.740 | 1.803 | 2.540 |
+| 128 | 32768 | 13.723 | 26.760 | 40.473 | 2.179 | 34.936 | 37.056 | 2.177 | 6.475 | 8.660 |
+| 128 | 65536 | 54.975 | 109.100 | 164.037 | 7.174 | 130.768 | 137.823 | 7.174 | 24.758 | 31.897 |
 
 ### FlashAttention-2 vs. PyTorch attention, FP32, batch 1, causal; latency in ms (triton.testing.do_bench). Torch = PyTorch; FA2 = FA2 (Triton fwd + compiled bwd); FA2-full = FA2 (Triton fwd+bwd)
 
 | d | seq len | Torch fwd | Torch bwd | Torch fwd+bwd | FA2 fwd | FA2 bwd | FA2 fwd+bwd | FA2-full fwd | FA2-full bwd | FA2-full fwd+bwd |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16 | 128 | err | err | err | err | err | err | err | err | err |
-| 16 | 256 | err | err | err | err | err | err | err | err | err |
-| 16 | 512 | err | err | err | err | err | err | err | err | err |
-| 16 | 1024 | err | err | err | err | err | err | err | err | err |
-| 16 | 2048 | err | err | err | err | err | err | err | err | err |
-| 16 | 4096 | err | err | err | err | err | err | err | err | err |
-| 16 | 8192 | err | err | err | err | err | err | err | err | err |
-| 16 | 16384 | err | err | err | err | err | err | err | err | err |
-| 16 | 32768 | err | err | err | err | err | err | err | err | err |
-| 16 | 65536 | err | err | err | err | err | err | err | err | err |
-| 32 | 128 | err | err | err | err | err | err | err | err | err |
-| 32 | 256 | err | err | err | err | err | err | err | err | err |
-| 32 | 512 | err | err | err | err | err | err | err | err | err |
-| 32 | 1024 | err | err | err | err | err | err | err | err | err |
-| 32 | 2048 | err | err | err | err | err | err | err | err | err |
-| 32 | 4096 | err | err | err | err | err | err | err | err | err |
-| 32 | 8192 | err | err | err | err | err | err | err | err | err |
-| 32 | 16384 | err | err | err | err | err | err | err | err | err |
-| 32 | 32768 | err | err | err | err | err | err | err | err | err |
-| 32 | 65536 | err | err | err | err | err | err | err | err | err |
-| 64 | 128 | err | err | err | err | err | err | err | err | err |
-| 64 | 256 | err | err | err | err | err | err | err | err | err |
-| 64 | 512 | err | err | err | err | err | err | err | err | err |
-| 64 | 1024 | err | err | err | err | err | err | err | err | err |
-| 64 | 2048 | err | err | err | err | err | err | err | err | err |
-| 64 | 4096 | err | err | err | err | err | err | err | err | err |
-| 64 | 8192 | err | err | err | err | err | err | err | err | err |
-| 64 | 16384 | err | err | err | err | err | err | err | err | err |
-| 64 | 32768 | err | err | err | err | err | err | err | err | err |
-| 64 | 65536 | err | err | err | err | err | err | err | err | err |
-| 128 | 128 | err | err | err | err | err | err | err | err | err |
-| 128 | 256 | err | err | err | err | err | err | err | err | err |
-| 128 | 512 | err | err | err | err | err | err | err | err | err |
-| 128 | 1024 | err | err | err | err | err | err | err | err | err |
-| 128 | 2048 | err | err | err | err | err | err | err | err | err |
-| 128 | 4096 | err | err | err | err | err | err | err | err | err |
-| 128 | 8192 | err | err | err | err | err | err | err | err | err |
-| 128 | 16384 | err | err | err | err | err | err | err | err | err |
-| 128 | 32768 | err | err | err | err | err | err | err | err | err |
-| 128 | 65536 | err | err | err | err | err | err | err | err | err |
+| 16 | 128 | 0.064 | 0.312 | 0.597 | 0.009 | 0.174 | 0.278 | 0.009 | 0.141 | 0.280 |
+| 16 | 256 | 0.070 | 0.308 | 0.605 | 0.012 | 0.174 | 0.276 | 0.012 | 0.140 | 0.276 |
+| 16 | 512 | 0.069 | 0.309 | 0.604 | 0.018 | 0.174 | 0.289 | 0.018 | 0.144 | 0.282 |
+| 16 | 1024 | 0.073 | 0.312 | 0.615 | 0.030 | 0.177 | 0.278 | 0.030 | 0.145 | 0.283 |
+| 16 | 2048 | 0.117 | 0.317 | 0.614 | 0.055 | 0.196 | 0.291 | 0.055 | 0.153 | 0.285 |
+| 16 | 4096 | 0.380 | 0.802 | 1.176 | 0.103 | 0.282 | 0.383 | 0.103 | 0.201 | 0.302 |
+| 16 | 8192 | 1.385 | 2.819 | 4.199 | 0.198 | 0.945 | 1.142 | 0.198 | 0.387 | 0.575 |
+| 16 | 16384 | 5.158 | 10.676 | 15.826 | 0.378 | 3.393 | 3.759 | 0.376 | 0.831 | 1.203 |
+| 16 | 32768 | 20.059 | 42.016 | 62.008 | 0.875 | 13.105 | 13.982 | 0.874 | 1.999 | 2.851 |
+| 16 | 65536 | 84.487 | 172.116 | 256.578 | 2.782 | 57.613 | 60.431 | 2.788 | 7.132 | 9.932 |
+| 32 | 128 | 0.065 | 0.305 | 0.591 | 0.011 | 0.174 | 0.277 | 0.011 | 0.145 | 0.286 |
+| 32 | 256 | 0.073 | 0.312 | 0.613 | 0.015 | 0.184 | 0.281 | 0.014 | 0.143 | 0.279 |
+| 32 | 512 | 0.070 | 0.305 | 0.608 | 0.022 | 0.172 | 0.278 | 0.022 | 0.145 | 0.279 |
+| 32 | 1024 | 0.073 | 0.308 | 0.616 | 0.038 | 0.179 | 0.282 | 0.038 | 0.142 | 0.279 |
+| 32 | 2048 | 0.121 | 0.309 | 0.612 | 0.069 | 0.179 | 0.282 | 0.069 | 0.156 | 0.298 |
+| 32 | 4096 | 0.395 | 0.821 | 1.210 | 0.132 | 0.312 | 0.442 | 0.133 | 0.271 | 0.392 |
+| 32 | 8192 | 1.425 | 2.874 | 4.294 | 0.260 | 1.025 | 1.285 | 0.260 | 0.525 | 0.765 |
+| 32 | 16384 | 5.320 | 10.883 | 16.202 | 0.504 | 3.724 | 4.225 | 0.502 | 1.113 | 1.614 |
+| 32 | 32768 | 20.683 | 42.798 | 63.464 | 1.190 | 14.387 | 15.566 | 1.187 | 2.809 | 3.984 |
+| 32 | 65536 | 87.154 | 179.118 | 266.237 | 3.823 | 62.939 | 66.909 | 3.819 | 10.354 | 14.159 |
+| 64 | 128 | 0.067 | 0.306 | 0.591 | 0.017 | 0.174 | 0.276 | 0.017 | 0.151 | 0.283 |
+| 64 | 256 | 0.073 | 0.310 | 0.606 | 0.027 | 0.179 | 0.286 | 0.027 | 0.143 | 0.279 |
+| 64 | 512 | 0.070 | 0.305 | 0.600 | 0.047 | 0.175 | 0.280 | 0.048 | 0.143 | 0.280 |
+| 64 | 1024 | 0.070 | 0.302 | 0.598 | 0.084 | 0.177 | 0.278 | 0.084 | 0.156 | 0.294 |
+| 64 | 2048 | 0.132 | 0.311 | 0.610 | 0.163 | 0.180 | 0.298 | 0.163 | 0.294 | 0.448 |
+| 64 | 4096 | 0.438 | 0.885 | 1.317 | 0.319 | 0.408 | 0.728 | 0.320 | 0.563 | 0.868 |
+| 64 | 8192 | 1.579 | 3.145 | 4.725 | 0.640 | 1.424 | 2.065 | 0.638 | 1.100 | 1.714 |
+| 64 | 16384 | 5.990 | 12.089 | 18.071 | 1.257 | 5.452 | 6.715 | 1.256 | 2.508 | 3.817 |
+| 64 | 32768 | 23.510 | 47.665 | 71.187 | 3.132 | 21.268 | 24.423 | 3.141 | 6.577 | 9.748 |
+| 64 | 65536 | 93.657 | 190.789 | 284.251 | 10.223 | 85.177 | 95.446 | 10.206 | 23.587 | 33.775 |
+| 128 | 128 | 0.072 | 0.309 | 0.601 | 0.029 | 0.158 | 0.260 | 0.029 | 0.141 | 0.283 |
+| 128 | 256 | 0.073 | 0.313 | 0.637 | 0.049 | 0.186 | 0.283 | 0.049 | 0.142 | 0.283 |
+| 128 | 512 | 0.070 | 0.305 | 0.604 | 0.091 | 0.174 | 0.281 | 0.091 | 0.156 | 0.296 |
+| 128 | 1024 | 0.075 | 0.308 | 0.614 | 0.166 | 0.179 | 0.274 | 0.166 | 0.223 | 0.383 |
+| 128 | 2048 | 0.150 | 0.316 | 0.605 | 0.328 | 0.190 | 0.516 | 0.327 | 0.426 | 0.740 |
+| 128 | 4096 | 0.527 | 1.050 | 1.573 | 0.649 | 0.624 | 1.269 | 0.648 | 0.835 | 1.454 |
+| 128 | 8192 | 1.917 | 3.769 | 5.689 | 1.290 | 2.240 | 3.544 | 1.287 | 1.848 | 3.136 |
+| 128 | 16384 | 7.331 | 14.621 | 21.954 | 2.558 | 8.760 | 11.310 | 2.552 | 5.093 | 7.627 |
+| 128 | 32768 | 29.245 | 58.138 | 87.408 | 7.321 | 34.921 | 42.162 | 7.329 | 17.795 | 25.081 |
+| 128 | 65536 | 112.444 | 227.937 | 339.903 | 26.205 | 130.700 | 155.586 | 25.845 | 71.491 | 98.213 |
 
 ### Nsight Systems summary (per measured step, warm-up excluded via NVTX)
 
 | size | context | fwd NVTX wall (ms) | fwd GPU kernels (ms) | fwd timeit (ms) | top fwd kernel | calls / fwd | top fwd+bwd kernel | matmul % fwd | matmul % train step | softmax (ms/layer) | QK^T + PV (ms/layer) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| medium | 1024 | 55.75 | 117.16 | 119.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 193 | Kernel2 | 67.8 | 41.4 | 0.744 | 0.819 |
-| medium | 128 | 57.16 | 14.83 | 40.37 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage | 48 | Kernel2 | 77.7 | 29.6 | 0.022 | 0.027 |
-| medium | 256 | 55.01 | 26.15 | 41.87 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x256x8_stage | 48 | Kernel2 | 78.5 | 30.6 | 0.052 | 0.066 |
-| medium | 512 | 54.67 | 52.43 | 55.39 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 169 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 74.1 | 46.6 | 0.205 | 0.226 |
-| small | 1024 | 29.75 | 41.03 | 42.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 97 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 64.0 | 40.2 | 0.564 | 0.631 |
-| small | 128 | 29.03 | 5.36 | 21.48 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 73 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 71.9 | 43.6 | 0.019 | 0.024 |
-| small | 256 | 28.99 | 9.40 | 22.22 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 84 | Kernel2 | 74.3 | 37.8 | 0.041 | 0.055 |
-| small | 512 | 28.61 | 18.93 | 22.79 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 61 | Kernel2 | 71.1 | 49.0 | 0.155 | 0.178 |
+| medium | 1024 | 120.52 | 116.90 | 119.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 193 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 68.0 | 64.2 | 0.736 | 0.817 |
+| medium | 128 | 56.06 | 14.84 | 40.37 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage | 48 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1> | 77.7 | 53.4 | 0.022 | 0.027 |
+| medium | 256 | 56.25 | 26.06 | 41.87 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x256x8_stage | 48 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1> | 78.5 | 63.0 | 0.052 | 0.065 |
+| medium | 512 | 57.22 | 52.45 | 55.39 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 169 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 74.3 | 66.3 | 0.203 | 0.225 |
+| small | 1024 | 43.24 | 40.92 | 42.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 97 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 64.2 | 60.7 | 0.558 | 0.628 |
+| small | 128 | 28.30 | 5.36 | 21.48 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 73 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 71.9 | 51.9 | 0.019 | 0.024 |
+| small | 256 | 30.20 | 9.42 | 22.22 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 84 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 74.4 | 61.6 | 0.042 | 0.055 |
+| small | 512 | 29.36 | 18.88 | 22.79 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 61 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 71.2 | 63.7 | 0.154 | 0.177 |
 
 ### Top CUDA kernels in the forward phase (small_512)
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.644 | 61 | 35.1 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.545 | 24 | 29.3 | yes |
-| elementwise_kernel [gpu_kernel_impl] | 2.986 | 268 | 15.8 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.726 | 12 | 3.8 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.534 | 12 | 2.8 | yes |
-| vectorized_elementwise_kernel [BinaryFunctor] | 0.421 | 24 | 2.2 |  |
-| reduce_kernel [MaxOps] | 0.361 | 13 | 1.9 |  |
-| vectorized_elementwise_kernel [exp_kernel_cuda] | 0.329 | 13 | 1.7 |  |
-| vectorized_elementwise_kernel [BUnaryFunctor] | 0.312 | 12 | 1.6 |  |
-| reduce_kernel [sum_functor] | 0.271 | 13 | 1.4 |  |
-| vectorized_elementwise_kernel [CUDAFunctor] | 0.261 | 97 | 1.4 |  |
-| vectorized_elementwise_kernel [sigmoid_kernel_cuda] | 0.140 | 12 | 0.7 |  |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.648 | 61 | 35.2 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.535 | 24 | 29.3 | yes |
+| elementwise_kernel [MulFunctor] | 0.953 | 146 | 5.1 |  |
+| vectorized_elementwise_kernel [MulFunctor] | 0.728 | 36 | 3.9 |  |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.724 | 12 | 3.8 | yes |
+| elementwise_kernel [CUDAFunctor_add] | 0.578 | 14 | 3.1 |  |
+| elementwise_kernel [DivFunctor] | 0.540 | 12 | 2.9 |  |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.532 | 12 | 2.8 | yes |
+| elementwise_kernel [where_kernel_impl] | 0.456 | 12 | 2.4 |  |
+| elementwise_kernel [direct_copy_kernel_cuda] | 0.396 | 72 | 2.1 |  |
+| reduce_kernel [MaxOps] | 0.359 | 13 | 1.9 |  |
+| vectorized_elementwise_kernel [exp_kernel_cuda] | 0.325 | 13 | 1.7 |  |
 
 ### Top CUDA kernels in the backward phase (small_512)
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| Kernel2 | 8.641 | 73 | 23.6 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.525 | 25 | 15.1 | yes |
-| elementwise_kernel [gpu_kernel_impl] | 5.003 | 414 | 13.7 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.953 | 36 | 10.8 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.478 | 60 | 9.5 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.660 | 12 | 7.3 | yes |
-| vectorized_elementwise_kernel [BinaryFunctor] | 2.154 | 173 | 5.9 |  |
-| vectorized_elementwise_kernel [CUDAFunctor] | 1.293 | 159 | 3.5 |  |
-| reduce_kernel [sum_functor] | 0.925 | 76 | 2.5 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.711 | 12 | 1.9 | yes |
-| vectorized_elementwise_kernel [neg_kernel_cuda] | 0.703 | 27 | 1.9 |  |
-| vectorized_elementwise_kernel [BUnaryFunctor] | 0.308 | 14 | 0.8 |  |
+| Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 8.632 | 73 | 23.7 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.514 | 25 | 15.1 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.951 | 36 | 10.8 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.472 | 60 | 9.5 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.645 | 12 | 7.3 | yes |
+| vectorized_elementwise_kernel [MulFunctor] | 2.563 | 235 | 7.0 |  |
+| elementwise_kernel [DivFunctor] | 1.613 | 36 | 4.4 |  |
+| elementwise_kernel [direct_copy_kernel_cuda] | 1.418 | 157 | 3.9 |  |
+| vectorized_elementwise_kernel [CUDAFunctor_add] | 1.291 | 159 | 3.5 |  |
+| elementwise_kernel [MulFunctor] | 0.951 | 173 | 2.6 |  |
+| reduce_kernel [sum_functor] | 0.919 | 76 | 2.5 |  |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.710 | 12 | 1.9 | yes |
 
 ### Top CUDA kernels in the optimizer step phase (small_512)
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| vectorized_elementwise_kernel [AUnaryFunctor] | 2.057 | 666 | 38.4 |  |
-| vectorized_elementwise_kernel [CUDAFunctor] | 1.773 | 555 | 33.1 |  |
+| vectorized_elementwise_kernel [MulFunctor] | 2.050 | 666 | 38.3 |  |
+| vectorized_elementwise_kernel [CUDAFunctor_add] | 1.478 | 444 | 27.6 |  |
 | vectorized_elementwise_kernel [FillFunctor] | 0.487 | 222 | 9.1 |  |
-| vectorized_elementwise_kernel [BinaryFunctor] | 0.386 | 111 | 7.2 |  |
+| vectorized_elementwise_kernel [DivFunctor] | 0.385 | 111 | 7.2 |  |
 | vectorized_elementwise_kernel [pow_tensor_scalar_kernel_impl] | 0.338 | 111 | 6.3 |  |
 | vectorized_elementwise_kernel [sqrt_kernel_cuda] | 0.317 | 111 | 5.9 |  |
+| vectorized_elementwise_kernel [CUDAFunctor] | 0.292 | 111 | 5.5 |  |
 
 ### Top CUDA kernels in the forward backward phase (small_512)
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| Kernel2 | 8.641 | 73 | 15.6 |  |
-| elementwise_kernel [gpu_kernel_impl] | 7.989 | 682 | 14.4 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.644 | 61 | 12.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.545 | 24 | 10.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.525 | 25 | 10.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 4.011 | 72 | 7.2 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.953 | 36 | 7.1 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.660 | 12 | 4.8 | yes |
-| vectorized_elementwise_kernel [BinaryFunctor] | 2.575 | 197 | 4.6 |  |
-| vectorized_elementwise_kernel [CUDAFunctor] | 1.554 | 256 | 2.8 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 1.438 | 24 | 2.6 | yes |
-| reduce_kernel [sum_functor] | 1.195 | 89 | 2.2 |  |
+| Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 8.632 | 73 | 15.6 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.648 | 61 | 12.0 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.535 | 24 | 10.0 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.514 | 25 | 10.0 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 4.005 | 72 | 7.2 | yes |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.951 | 36 | 7.1 | yes |
+| vectorized_elementwise_kernel [MulFunctor] | 3.292 | 271 | 6.0 |  |
+| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.645 | 12 | 4.8 | yes |
+| elementwise_kernel [DivFunctor] | 2.154 | 48 | 3.9 |  |
+| elementwise_kernel [MulFunctor] | 1.904 | 319 | 3.4 |  |
+| elementwise_kernel [direct_copy_kernel_cuda] | 1.814 | 229 | 3.3 |  |
+| vectorized_elementwise_kernel [CUDAFunctor_add] | 1.529 | 231 | 2.8 |  |
 
 ### Size of one residual-stream activation tensor (batch 4) = 4 · T · d_model · 4 bytes
 

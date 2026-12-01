@@ -6,12 +6,13 @@
 \toprule
 kernel & ms / step & calls / step & \% of phase & matmul \\
 \midrule
-vectorized\_elementwise\_kernel [AUnaryFunctor] & 2.057 & 666 & 38.4 &  \\
-vectorized\_elementwise\_kernel [CUDAFunctor] & 1.773 & 555 & 33.1 &  \\
+vectorized\_elementwise\_kernel [MulFunctor] & 2.050 & 666 & 38.3 &  \\
+vectorized\_elementwise\_kernel [CUDAFunctor\_add] & 1.478 & 444 & 27.6 &  \\
 vectorized\_elementwise\_kernel [FillFunctor] & 0.487 & 222 & 9.1 &  \\
-vectorized\_elementwise\_kernel [BinaryFunctor] & 0.386 & 111 & 7.2 &  \\
+vectorized\_elementwise\_kernel [DivFunctor] & 0.385 & 111 & 7.2 &  \\
 vectorized\_elementwise\_kernel [pow\_tensor\_scalar\_kernel\_impl] & 0.338 & 111 & 6.3 &  \\
 vectorized\_elementwise\_kernel [sqrt\_kernel\_cuda] & 0.317 & 111 & 5.9 &  \\
+vectorized\_elementwise\_kernel [CUDAFunctor] & 0.292 & 111 & 5.5 &  \\
 \bottomrule
 \end{tabular}
 }
