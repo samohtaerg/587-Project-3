@@ -263,7 +263,8 @@ backward pass is therefore $2\times8=16$\,GiB plus the inputs, and we measured 1
 then creates $dP=dO\,V^\top$ and the gradients through the division, the exponential and the subtraction, about
 three to four more $N\times N$ temporaries alive at once, for a peak near $16+24$ to $32=40$--$48$\,GiB. This
 configuration fits in 141\,GB, but it would fail on a 40\,GB GPU. At $N=32{,}768$ every matrix is four times larger,
-and the same count gives 160--190\,GiB.
+and the same count gives 160--190\,GiB, more than the H200 holds; every configuration with $N=32{,}768$ did run out of
+memory.
 
 \paragraph{Scaling, and how to remove the cost.} The memory saved for the backward pass is $2\cdot BN^2\cdot4$ bytes.
 It grows quadratically in $N$ and does not involve $d$: from $N=4096$ to 8192 to 16{,}384 the measurements go from
@@ -279,9 +280,13 @@ This is FlashAttention, and its saved memory is $O(BNd)$.
 \subsection*{torch\_compile}
 
 \ans{(a)} Table~\ref{tab:attention} includes \texttt{torch.compile(scaled\_dot\_product\_attention)}, compiled once per
-shape. The compiler fuses the chain of softmax kernels into a few Triton kernels, so the score matrix makes fewer
-round trips through memory. The two matrix products still go to cuBLAS, and the $N\times N$ matrix is still
-materialized.
+shape. Compilation speeds up the forward pass by $1.6$--$2.9\times$ and the backward pass by $1.5$--$2.4\times$. The
+compiler fuses the chain of softmax kernels into a few Triton kernels, so the score matrix makes fewer round trips
+through memory, while the two matrix products still go to cuBLAS. The gain is therefore largest when the softmax
+dominates: at $N=16{,}384$ the forward pass speeds up $2.7\times$ for $d=16$ and $1.75\times$ for $d=128$, where the
+matrix products carry more of the time. Compilation leaves memory unchanged: the memory before the backward pass is
+identical to eager attention in every configuration, because the compiled graph still saves two $N\times N$ matrices,
+and it runs out of memory at the same length.
 
 \ans{(b)} Compiling the whole model speeds up the forward pass by $1.3$--$4.0\times$ and the full training step
 by $1.2$--$2.0\times$ (Table~\ref{tab:compile_model}). The largest gains occur at $T=128$ ($4.0\times$ for the small
