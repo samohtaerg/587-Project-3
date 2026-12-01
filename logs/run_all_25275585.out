@@ -1,0 +1,28 @@
+==================== 00_setup (Mon Nov 30 21:13:41 EST 2026) ====================
+00_setup: ok -- log in logs/00_setup.log
+==================== 01_tests (Mon Nov 30 21:23:44 EST 2026) ====================
+01_tests: FAILED -- log in logs/01_tests.log
+==================== 04_mixed_precision (Mon Nov 30 21:26:20 EST 2026) ====================
+04_mixed_precision: ok -- log in logs/04_mixed_precision.log
+==================== 02_e2e_benchmark (Mon Nov 30 21:26:32 EST 2026) ====================
+02_e2e_benchmark: ok -- log in logs/02_e2e_benchmark.log
+==================== 05_memory (Mon Nov 30 22:15:33 EST 2026) ====================
+05_memory: ok -- log in logs/05_memory.log
+==================== 03_nsys (Mon Nov 30 22:19:06 EST 2026) ====================
+03_nsys: ok -- log in logs/03_nsys.log
+==================== 06_attention_bench (Mon Nov 30 22:22:55 EST 2026) ====================
+06_attention_bench: FAILED -- log in logs/06_attention_bench.log
+==================== 07_flash_bench (Mon Nov 30 22:24:58 EST 2026) ====================
+07_flash_bench: ok -- log in logs/07_flash_bench.log
+==================== 08_tables_writeup (Mon Nov 30 22:25:32 EST 2026) ====================
+08_tables_writeup: ok -- log in logs/08_tables_writeup.log
+==================== summary ====================
+00_setup: ok (603s)
+01_tests: FAILED (156s)
+04_mixed_precision: ok (12s)
+02_e2e_benchmark: ok (2941s)
+05_memory: ok (213s)
+03_nsys: ok (229s)
+06_attention_bench: FAILED (123s)
+07_flash_bench: ok (34s)
+08_tables_writeup: ok (27s)

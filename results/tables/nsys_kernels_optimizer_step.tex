@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllll}
+\toprule
+kernel & ms / step & calls / step & \% of phase & matmul \\
+\midrule
+vectorized\_elementwise\_kernel [AUnaryFunctor] & 2.057 & 666 & 38.4 &  \\
+vectorized\_elementwise\_kernel [CUDAFunctor] & 1.773 & 555 & 33.1 &  \\
+vectorized\_elementwise\_kernel [FillFunctor] & 0.487 & 222 & 9.1 &  \\
+vectorized\_elementwise\_kernel [BinaryFunctor] & 0.386 & 111 & 7.2 &  \\
+vectorized\_elementwise\_kernel [pow\_tensor\_scalar\_kernel\_impl] & 0.338 & 111 & 6.3 &  \\
+vectorized\_elementwise\_kernel [sqrt\_kernel\_cuda] & 0.317 & 111 & 5.9 &  \\
+\bottomrule
+\end{tabular}
+}
+\caption{Top CUDA kernels in the optimizer step phase (small\_512)}\label{tab:nsys_kernels_optimizer_step}
+\end{table}

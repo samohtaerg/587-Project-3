@@ -1,0 +1,69 @@
+78.12 MiB  (x8)
+      nn_utils.py:12:log_softmax
+      nn_utils.py:16:cross_entropy
+      benchmark.py:89:run_step
+      benchmark.py:155:benchmark
+      benchmark.py:209:main
+      benchmark.py:213:<module>
+78.12 MiB  (x8)
+      nn_utils.py:16:cross_entropy
+      benchmark.py:89:run_step
+      benchmark.py:155:benchmark
+      benchmark.py:209:main
+      benchmark.py:213:<module>
+78.12 MiB  (x8)
+      ??:0:torch::unwind::unwind()
+      ??:0:torch::CapturedTraceback::gather(bool, bool, bool)
+      memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()
+      CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)
+48.00 MiB  (x120)
+      nn_utils.py:6:softmax
+      model.py:430:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:88:run_step
+48.00 MiB  (x120)
+      nn_utils.py:7:softmax
+      model.py:430:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:88:run_step
+48.00 MiB  (x120)
+      ??:0:torch::unwind::unwind()
+      ??:0:torch::CapturedTraceback::gather(bool, bool, bool)
+      memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()
+      CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)
+39.06 MiB  (x6)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:41:forward
+      model.py:253:forward
+      benchmark.py:88:run_step
+      benchmark.py:155:benchmark
+39.06 MiB  (x6)
+      nn_utils.py:11:log_softmax
+      nn_utils.py:16:cross_entropy
+      benchmark.py:89:run_step
+      benchmark.py:155:benchmark
+      benchmark.py:209:main
+      benchmark.py:213:<module>
+39.06 MiB  (x6)
+      ??:0:torch::unwind::unwind()
+      ??:0:torch::CapturedTraceback::gather(bool, bool, bool)
+      memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()
+      CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)
+29.30 MiB  (x32)
+      ??:0:torch::unwind::unwind()
+      ??:0:torch::CapturedTraceback::gather(bool, bool, bool)
+      memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()
+      CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)
+      :0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)

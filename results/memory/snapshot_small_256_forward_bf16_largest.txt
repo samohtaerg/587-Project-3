@@ -1,0 +1,70 @@
+19.53 MiB  (x1)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:41:forward
+      model.py:253:forward
+      benchmark.py:74:run_step
+      benchmark.py:155:benchmark
+14.65 MiB  (x1)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:41:forward
+      model.py:253:forward
+      benchmark.py:74:run_step
+      benchmark.py:155:benchmark
+12.00 MiB  (x36)
+      nn_utils.py:6:softmax
+      model.py:430:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:74:run_step
+12.00 MiB  (x36)
+      nn_utils.py:7:softmax
+      model.py:430:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:74:run_step
+6.00 MiB  (x120)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:425:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+6.00 MiB  (x120)
+      model.py:425:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:74:run_step
+      benchmark.py:155:benchmark
+6.00 MiB  (x120)
+      model.py:428:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:74:run_step
+      benchmark.py:155:benchmark
+6.00 MiB  (x120)
+      nn_utils.py:5:softmax
+      model.py:430:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+      benchmark.py:74:run_step
+6.00 MiB  (x120)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:432:scaled_dot_product_attention
+      model.py:516:forward
+      model.py:380:forward
+      model.py:247:forward
+6.00 MiB  (x120)
+      _backends.py:288:einsum
+      einops.py:916:einsum
+      model.py:41:forward
+      model.py:397:forward
+      model.py:384:forward
+      model.py:247:forward

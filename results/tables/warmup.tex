@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+size & warm-up steps & forward (ms) & backward (ms) & 1st measured fwd (ms) & 1st measured bwd (ms) & median fwd (ms) \\
+\midrule
+small & 0 & 113.72 $\pm$ 285.87 & 51.74 $\pm$ 40.49 & 927.30 & 166.96 & 23.45 \\
+small & 1 & 23.24 $\pm$ 0.37 & 38.89 $\pm$ 0.07 & 23.64 & 39.03 & 23.13 \\
+small & 2 & 23.03 $\pm$ 0.39 & 38.99 $\pm$ 0.05 & 23.05 & 39.05 & 22.96 \\
+small & 5 & 22.70 $\pm$ 0.09 & 38.80 $\pm$ 0.02 & 22.71 & 38.82 & 22.68 \\
+medium & 0 & 138.92 $\pm$ 264.69 & 120.62 $\pm$ 39.39 & 892.25 & 232.74 & 55.23 \\
+medium & 1 & 55.17 $\pm$ 0.08 & 108.11 $\pm$ 0.09 & 55.36 & 108.32 & 55.18 \\
+medium & 2 & 55.11 $\pm$ 0.04 & 108.13 $\pm$ 0.05 & 55.10 & 108.19 & 55.12 \\
+medium & 5 & 55.00 $\pm$ 0.10 & 107.95 $\pm$ 0.10 & 55.05 & 108.12 & 55.02 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Effect of the number of warm-up steps (FP32, context 512, 10 measured steps)}\label{tab:warmup}
+\end{table}

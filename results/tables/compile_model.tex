@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llllll}
+\toprule
+size & context & forward vanilla (ms) & forward compiled (ms) & fwd+bwd+opt vanilla (ms) & fwd+bwd+opt compiled (ms) \\
+\midrule
+small & 128 & 18.49 $\pm$ 0.06 & -- & 57.52 $\pm$ 0.19 & -- \\
+small & 256 & 18.93 $\pm$ 0.31 & -- & 57.87 $\pm$ 0.12 & -- \\
+small & 512 & 20.26 $\pm$ 0.25 & -- & 74.99 $\pm$ 0.18 & -- \\
+small & 1024 & 41.66 $\pm$ 0.02 & -- & 138.67 $\pm$ 0.25 & -- \\
+medium & 128 & 36.85 $\pm$ 0.08 & -- & 112.50 $\pm$ 0.18 & -- \\
+medium & 256 & 36.74 $\pm$ 0.19 & -- & 127.01 $\pm$ 1.48 & -- \\
+medium & 512 & 54.51 $\pm$ 0.04 & -- & 188.21 $\pm$ 0.15 & -- \\
+medium & 1024 & 118.46 $\pm$ 0.17 & -- & 381.52 $\pm$ 0.12 & -- \\
+\bottomrule
+\end{tabular}
+}
+\caption{Vanilla vs. torch.compile'd Transformer (FP32, batch 4)}\label{tab:compile_model}
+\end{table}

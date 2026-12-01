@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllll}
+\toprule
+context & forward peak FP32 (MiB) & train step peak FP32 (MiB) & forward peak BF16 (MiB) & train step peak BF16 (MiB) \\
+\midrule
+128 & 550 & 2286 & 797 & 2309 \\
+256 & 587 & 3134 & 809 & 2898 \\
+512 & 747 & 5199 & 928 & 4343 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Peak allocated memory of the small model (torch.cuda.max\_memory\_allocated during the measured step)}\label{tab:memory}
+\end{table}

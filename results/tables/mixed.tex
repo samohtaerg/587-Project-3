@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllllllll}
+\toprule
+size & context & fwd FP32 & fwd BF16 & bwd FP32 & bwd BF16 & speed-up fwd & speed-up bwd & speed-up inference \\
+\midrule
+small & 128 & 22.01 $\pm$ 1.07 & 23.37 $\pm$ 0.05 & 21.93 $\pm$ 0.12 & 25.34 $\pm$ 0.07 & 0.94x & 0.87x & 0.91x \\
+small & 256 & 21.98 $\pm$ 0.33 & 23.25 $\pm$ 0.07 & 21.62 $\pm$ 0.06 & 25.75 $\pm$ 0.09 & 0.95x & 0.84x & 0.95x \\
+small & 512 & 22.37 $\pm$ 0.07 & 24.95 $\pm$ 0.18 & 38.81 $\pm$ 0.02 & 26.11 $\pm$ 0.09 & 0.90x & 1.49x & 0.93x \\
+small & 1024 & 42.66 $\pm$ 0.03 & 25.71 $\pm$ 0.07 & 83.28 $\pm$ 0.02 & 39.31 $\pm$ 0.02 & 1.66x & 2.12x & 1.88x \\
+medium & 128 & 42.25 $\pm$ 0.16 & 47.83 $\pm$ 0.22 & 42.75 $\pm$ 0.09 & 50.17 $\pm$ 0.29 & 0.88x & 0.85x & 0.85x \\
+medium & 256 & 43.07 $\pm$ 0.31 & 48.98 $\pm$ 0.26 & 56.73 $\pm$ 0.05 & 51.07 $\pm$ 0.22 & 0.88x & 1.11x & 0.88x \\
+medium & 512 & 55.20 $\pm$ 0.10 & 49.55 $\pm$ 0.17 & 108.22 $\pm$ 0.04 & 51.39 $\pm$ 0.15 & 1.11x & 2.11x & 1.23x \\
+medium & 1024 & 119.36 $\pm$ 0.13 & 53.69 $\pm$ 1.33 & 237.51 $\pm$ 0.10 & 100.12 $\pm$ 0.04 & 2.22x & 2.37x & 2.27x \\
+\bottomrule
+\end{tabular}
+}
+\caption{Full FP32 vs. BF16 autocast (ms, mean $\pm$ std over 10 steps)}\label{tab:mixed}
+\end{table}

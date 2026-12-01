@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+size & context & forward (ms) & backward (ms) & inference forward, no\_grad (ms) & optimizer step (ms) & full train step (ms) \\
+\midrule
+small & 128 & 21.48 $\pm$ 1.05 & 22.15 $\pm$ 0.12 & 18.38 $\pm$ 0.30 & 12.57 $\pm$ 0.10 & 57.03 $\pm$ 0.40 \\
+small & 256 & 22.22 $\pm$ 1.02 & 21.82 $\pm$ 0.09 & 18.76 $\pm$ 0.09 & 12.82 $\pm$ 0.84 & 57.71 $\pm$ 0.58 \\
+small & 512 & 22.79 $\pm$ 0.93 & 38.75 $\pm$ 0.04 & 20.37 $\pm$ 0.67 & 12.52 $\pm$ 0.05 & 74.24 $\pm$ 0.25 \\
+small & 1024 & 42.70 $\pm$ 0.04 & 83.36 $\pm$ 0.05 & 41.65 $\pm$ 0.02 & 12.43 $\pm$ 0.14 & 138.36 $\pm$ 0.21 \\
+medium & 128 & 40.37 $\pm$ 0.61 & 41.03 $\pm$ 0.32 & 37.38 $\pm$ 0.13 & 24.19 $\pm$ 0.09 & 111.83 $\pm$ 0.24 \\
+medium & 256 & 41.87 $\pm$ 0.15 & 56.37 $\pm$ 0.06 & 36.71 $\pm$ 0.12 & 23.94 $\pm$ 0.10 & 124.18 $\pm$ 1.86 \\
+medium & 512 & 55.39 $\pm$ 0.13 & 108.49 $\pm$ 0.04 & 54.36 $\pm$ 0.05 & 24.36 $\pm$ 0.08 & 187.67 $\pm$ 0.14 \\
+medium & 1024 & 119.70 $\pm$ 0.11 & 237.93 $\pm$ 0.08 & 118.22 $\pm$ 0.02 & 24.86 $\pm$ 0.09 & 382.46 $\pm$ 0.16 \\
+\bottomrule
+\end{tabular}
+}
+\caption{End-to-end timings, FP32, batch 4, 5 warm-up steps, mean $\pm$ std over 10 steps}\label{tab:e2e}
+\end{table}

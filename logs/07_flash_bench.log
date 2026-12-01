@@ -1,0 +1,1200 @@
+/state/partition1/job-25275585/tmp94sn57rc/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp94sn57rc/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp94sn57rc/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpa7b77al_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpa7b77al_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpa7b77al_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpd0rgztr0/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpd0rgztr0/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpd0rgztr0/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp502x60d_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp502x60d_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp502x60d_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpelxnwfs9/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpelxnwfs9/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpelxnwfs9/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmple7ryxuf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmple7ryxuf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmple7ryxuf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpophm93fy/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpophm93fy/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpophm93fy/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpmqru7f08/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpmqru7f08/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpmqru7f08/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2ma1dpf3/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2ma1dpf3/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2ma1dpf3/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp95hh5yui/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp95hh5yui/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp95hh5yui/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp6c00p3c2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp6c00p3c2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp6c00p3c2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpp_q983h4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpp_q983h4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpp_q983h4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp71gp65g3/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp71gp65g3/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp71gp65g3/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpngevloxx/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpngevloxx/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpngevloxx/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpumb6qcz5/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpumb6qcz5/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpumb6qcz5/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpmjxvp7ki/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpmjxvp7ki/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpmjxvp7ki/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpa9wz1uas/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpa9wz1uas/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpa9wz1uas/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpvanmxvrh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpvanmxvrh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpvanmxvrh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2vvqty5x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2vvqty5x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2vvqty5x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp7gjhxced/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp7gjhxced/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp7gjhxced/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp1mshgwku/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp1mshgwku/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp1mshgwku/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprw4trr78/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprw4trr78/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprw4trr78/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpdk_a80g5/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpdk_a80g5/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpdk_a80g5/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpa12nlxvn/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpa12nlxvn/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpa12nlxvn/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcq_f41xu/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcq_f41xu/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcq_f41xu/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3xw6yh10/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3xw6yh10/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3xw6yh10/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpigkuulbv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpigkuulbv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpigkuulbv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpz0esddmh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpz0esddmh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpz0esddmh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcx__4bna/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcx__4bna/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcx__4bna/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpho7l6bdp/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpho7l6bdp/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpho7l6bdp/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmptngtx0_j/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmptngtx0_j/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmptngtx0_j/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpxy0lxu2c/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpxy0lxu2c/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpxy0lxu2c/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp5y9hr27h/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp5y9hr27h/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp5y9hr27h/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp0z9dr_0i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp0z9dr_0i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp0z9dr_0i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp5j1d8dc7/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp5j1d8dc7/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp5j1d8dc7/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpp_o92170/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpp_o92170/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpp_o92170/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpdnwh4smv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpdnwh4smv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpdnwh4smv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpfb5frndr/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpfb5frndr/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpfb5frndr/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpar9gqcmv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpar9gqcmv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpar9gqcmv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmponh_ukok/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmponh_ukok/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmponh_ukok/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpgsjgyx9i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpgsjgyx9i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpgsjgyx9i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcm1jgxo3/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcm1jgxo3/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcm1jgxo3/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpngzz4wl0/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpngzz4wl0/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpngzz4wl0/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpm8gcmwfy/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpm8gcmwfy/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpm8gcmwfy/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp319e1j1o/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp319e1j1o/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp319e1j1o/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpoxb8v1p7/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpoxb8v1p7/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpoxb8v1p7/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpblv4ay_0/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpblv4ay_0/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpblv4ay_0/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpg1f89lcj/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpg1f89lcj/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpg1f89lcj/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp0fkmepp3/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp0fkmepp3/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp0fkmepp3/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpp5oom0ci/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpp5oom0ci/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpp5oom0ci/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3_smrxek/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3_smrxek/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3_smrxek/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2372zg0x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2372zg0x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2372zg0x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpe6red4gb/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpe6red4gb/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpe6red4gb/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpkx5i3n7i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpkx5i3n7i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpkx5i3n7i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp7a1ahqmf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp7a1ahqmf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp7a1ahqmf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmps6d2n4sv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmps6d2n4sv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmps6d2n4sv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpuxzufucp/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpuxzufucp/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpuxzufucp/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpkkr9w4ps/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpkkr9w4ps/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpkkr9w4ps/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnoz6uoeh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnoz6uoeh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnoz6uoeh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpxffgmd32/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpxffgmd32/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpxffgmd32/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprh2eit35/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprh2eit35/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprh2eit35/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprn_9qc8v/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprn_9qc8v/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprn_9qc8v/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp71b0_o77/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp71b0_o77/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp71b0_o77/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpiala7ujy/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpiala7ujy/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpiala7ujy/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp745n3jib/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp745n3jib/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp745n3jib/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpm8j_w8te/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpm8j_w8te/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpm8j_w8te/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpd38nv1m8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpd38nv1m8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpd38nv1m8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzhfyy23c/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzhfyy23c/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzhfyy23c/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpi19gsygq/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpi19gsygq/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpi19gsygq/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpiugmenz8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpiugmenz8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpiugmenz8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmponko5eo9/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmponko5eo9/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmponko5eo9/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp7ght668y/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp7ght668y/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp7ght668y/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcer2p5kx/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcer2p5kx/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcer2p5kx/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpukuxsv3e/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpukuxsv3e/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpukuxsv3e/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp9cgthler/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp9cgthler/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp9cgthler/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp627dviic/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp627dviic/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp627dviic/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpizvls0rn/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpizvls0rn/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpizvls0rn/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpjf3vjorb/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpjf3vjorb/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpjf3vjorb/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpz8xnai0r/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpz8xnai0r/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpz8xnai0r/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3t8ihn1l/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3t8ihn1l/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3t8ihn1l/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpq4anclhh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpq4anclhh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpq4anclhh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp0avqn3yf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp0avqn3yf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp0avqn3yf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpkzx3drcm/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpkzx3drcm/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpkzx3drcm/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzvuv3w3k/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzvuv3w3k/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzvuv3w3k/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpyaymi0tv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpyaymi0tv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpyaymi0tv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp71ywstyl/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp71ywstyl/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp71ywstyl/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpfbl4n31i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpfbl4n31i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpfbl4n31i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmppu14ls_n/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmppu14ls_n/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmppu14ls_n/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp5henf9xf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp5henf9xf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp5henf9xf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_16ew7od/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_16ew7od/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_16ew7od/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp6e3vvywu/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp6e3vvywu/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp6e3vvywu/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpy5uy3os_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpy5uy3os_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpy5uy3os_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcvwpcfx8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcvwpcfx8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcvwpcfx8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpl7j29qmg/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpl7j29qmg/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpl7j29qmg/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_6f6labt/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_6f6labt/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_6f6labt/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpuo9fxy7c/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpuo9fxy7c/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpuo9fxy7c/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmptuqv_qu2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmptuqv_qu2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmptuqv_qu2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpyokbpaz4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpyokbpaz4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpyokbpaz4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnndcx6r1/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnndcx6r1/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnndcx6r1/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnkrvgfg8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnkrvgfg8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnkrvgfg8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpen818h7v/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpen818h7v/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpen818h7v/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpd804n1go/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpd804n1go/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpd804n1go/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpxjlq2m03/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpxjlq2m03/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpxjlq2m03/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp6wwiy7o2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp6wwiy7o2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp6wwiy7o2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpb2ygrubi/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpb2ygrubi/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpb2ygrubi/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpn51vkokf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpn51vkokf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpn51vkokf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpofcnrwez/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpofcnrwez/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpofcnrwez/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp92aual5i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp92aual5i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp92aual5i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpfymjik3b/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpfymjik3b/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpfymjik3b/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpwg0sltvy/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpwg0sltvy/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpwg0sltvy/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmps71y6b1r/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmps71y6b1r/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmps71y6b1r/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpot03yrta/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpot03yrta/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpot03yrta/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpwsdl97c_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpwsdl97c_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpwsdl97c_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_kj9u092/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_kj9u092/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_kj9u092/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpubpo7x0f/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpubpo7x0f/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpubpo7x0f/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpkzc_9z2f/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpkzc_9z2f/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpkzc_9z2f/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpms2im6ql/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpms2im6ql/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpms2im6ql/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpdq3qlxgc/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "bf16", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpdq3qlxgc/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpdq3qlxgc/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpfxa6cjht/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "bf16", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpfxa6cjht/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpfxa6cjht/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2ox62axm/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "bf16", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2ox62axm/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2ox62axm/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpbqqwrs3_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpbqqwrs3_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpbqqwrs3_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprhtyj5z8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprhtyj5z8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprhtyj5z8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp88rh40r4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp88rh40r4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp88rh40r4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpw4v2stvw/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpw4v2stvw/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpw4v2stvw/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpq_6g1k5q/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpq_6g1k5q/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpq_6g1k5q/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpx3pxm8u4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpx3pxm8u4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpx3pxm8u4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpgxop_8or/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpgxop_8or/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpgxop_8or/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp8ehsb47p/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp8ehsb47p/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp8ehsb47p/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2n5x90l9/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2n5x90l9/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2n5x90l9/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_5_2yc18/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_5_2yc18/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_5_2yc18/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmptyfam460/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmptyfam460/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmptyfam460/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnw8rfdc2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnw8rfdc2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnw8rfdc2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpsinhngds/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpsinhngds/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpsinhngds/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpj9sz5pd6/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpj9sz5pd6/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpj9sz5pd6/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpde_bu66e/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpde_bu66e/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpde_bu66e/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpshnkmw1y/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpshnkmw1y/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpshnkmw1y/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpu6p3_1ep/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpu6p3_1ep/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpu6p3_1ep/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpey6qjsvh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpey6qjsvh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpey6qjsvh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpavytam5_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpavytam5_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpavytam5_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpvvr2aix2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpvvr2aix2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpvvr2aix2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpbvqd1ghj/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpbvqd1ghj/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpbvqd1ghj/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpk1996s8v/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpk1996s8v/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpk1996s8v/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpa1ak3xo_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpa1ak3xo_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpa1ak3xo_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp07d1uk5t/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp07d1uk5t/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp07d1uk5t/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpj58dkrc2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpj58dkrc2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpj58dkrc2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcl2e44hv/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcl2e44hv/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcl2e44hv/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2dvl1vv2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2dvl1vv2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2dvl1vv2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpo2fapotf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpo2fapotf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpo2fapotf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp4luyazii/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp4luyazii/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp4luyazii/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpe62zbdnm/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 16, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpe62zbdnm/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpe62zbdnm/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3f3ssam5/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3f3ssam5/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3f3ssam5/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmptim5mz4j/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmptim5mz4j/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmptim5mz4j/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmphlskd84r/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmphlskd84r/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmphlskd84r/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpubb2u3sn/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpubb2u3sn/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpubb2u3sn/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp4trv239y/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp4trv239y/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp4trv239y/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpoll9o29l/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpoll9o29l/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpoll9o29l/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_v1d12gu/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_v1d12gu/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_v1d12gu/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpda5qvpc7/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpda5qvpc7/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpda5qvpc7/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpt75xm5nk/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpt75xm5nk/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpt75xm5nk/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpaufi08hh/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpaufi08hh/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpaufi08hh/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp1fzxegm4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp1fzxegm4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp1fzxegm4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpwua567ts/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpwua567ts/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpwua567ts/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpluaz3icl/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpluaz3icl/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpluaz3icl/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzkh2fis_/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzkh2fis_/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzkh2fis_/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpm41ckyvp/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpm41ckyvp/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpm41ckyvp/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprhh6qn0k/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprhh6qn0k/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprhh6qn0k/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpx0sinjpd/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpx0sinjpd/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpx0sinjpd/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmppv2uhw69/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmppv2uhw69/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmppv2uhw69/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2x798t9x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2x798t9x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2x798t9x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpvf8hen5x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpvf8hen5x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpvf8hen5x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpwitk8jwf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpwitk8jwf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpwitk8jwf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp18i4eglo/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp18i4eglo/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp18i4eglo/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpyjhsene2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpyjhsene2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpyjhsene2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpy6_15t41/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpy6_15t41/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpy6_15t41/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcvvyjr6w/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcvvyjr6w/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcvvyjr6w/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp27spz6ye/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp27spz6ye/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp27spz6ye/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp35ijgwvf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp35ijgwvf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp35ijgwvf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpp1oidzot/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpp1oidzot/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpp1oidzot/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpf0ebskx6/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpf0ebskx6/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpf0ebskx6/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpd0_0tpbc/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 32, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpd0_0tpbc/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpd0_0tpbc/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcz9zvly2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcz9zvly2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcz9zvly2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp78lhbzve/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp78lhbzve/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp78lhbzve/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpo9tjk0qf/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpo9tjk0qf/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpo9tjk0qf/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnb3co7ta/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnb3co7ta/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnb3co7ta/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpuqqhg1wa/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpuqqhg1wa/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpuqqhg1wa/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp6rmx678x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp6rmx678x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp6rmx678x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpem08ciiz/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpem08ciiz/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpem08ciiz/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp86w8vu7g/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp86w8vu7g/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp86w8vu7g/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp42birvkb/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp42birvkb/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp42birvkb/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpkfgeoump/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpkfgeoump/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpkfgeoump/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpn3qj6ssk/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpn3qj6ssk/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpn3qj6ssk/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpwtqdwyal/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpwtqdwyal/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpwtqdwyal/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_fc97__g/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_fc97__g/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_fc97__g/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3kic7tse/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3kic7tse/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3kic7tse/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzp1iqwsq/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzp1iqwsq/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzp1iqwsq/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpn7tbue02/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpn7tbue02/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpn7tbue02/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp14zh8x_x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp14zh8x_x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp14zh8x_x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp5u0w8sca/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp5u0w8sca/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp5u0w8sca/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnqfnhu7s/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnqfnhu7s/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnqfnhu7s/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_q3jj9ua/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_q3jj9ua/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_q3jj9ua/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp6ykezknr/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp6ykezknr/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp6ykezknr/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpy7gwvchw/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpy7gwvchw/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpy7gwvchw/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp48ge9m5j/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp48ge9m5j/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp48ge9m5j/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpsf3n66o5/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpsf3n66o5/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpsf3n66o5/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp8axjjf8w/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp8axjjf8w/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp8axjjf8w/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpjwhqdfh5/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpjwhqdfh5/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpjwhqdfh5/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpnj522i8x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpnj522i8x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpnj522i8x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmprifpaefu/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmprifpaefu/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmprifpaefu/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpcddb52ik/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpcddb52ik/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpcddb52ik/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp621l_1bx/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 64, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp621l_1bx/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp621l_1bx/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp8v7g5f6e/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp8v7g5f6e/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp8v7g5f6e/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpi0dagdor/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpi0dagdor/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpi0dagdor/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_75ws_di/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 128, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_75ws_di/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_75ws_di/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp3r9d_3tj/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp3r9d_3tj/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp3r9d_3tj/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzne4891q/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzne4891q/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzne4891q/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpqbuzxpmi/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 256, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpqbuzxpmi/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpqbuzxpmi/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpln2_vf8w/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpln2_vf8w/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpln2_vf8w/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp9ww2wd92/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp9ww2wd92/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp9ww2wd92/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpur1ox9ug/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 512, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpur1ox9ug/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpur1ox9ug/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp2s55470i/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp2s55470i/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp2s55470i/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpdf5y82f9/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpdf5y82f9/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpdf5y82f9/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp_i1uoo52/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 1024, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp_i1uoo52/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp_i1uoo52/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpaowzt356/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpaowzt356/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpaowzt356/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp9p3xe8bw/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp9p3xe8bw/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp9p3xe8bw/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpizc2oy76/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 2048, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpizc2oy76/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpizc2oy76/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp7ufccnws/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp7ufccnws/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp7ufccnws/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpk3morqqu/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpk3morqqu/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpk3morqqu/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpa_vfwhr2/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 4096, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpa_vfwhr2/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpa_vfwhr2/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmplyz_kd3s/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmplyz_kd3s/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmplyz_kd3s/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpg7evyavn/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpg7evyavn/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpg7evyavn/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpgnfxf_76/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 8192, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpgnfxf_76/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpgnfxf_76/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpyyvmzzmb/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpyyvmzzmb/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpyyvmzzmb/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmplf6rxdzj/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmplf6rxdzj/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmplf6rxdzj/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpu6yq2ca8/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 16384, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpu6yq2ca8/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpu6yq2ca8/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpvg_c3ep7/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpvg_c3ep7/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpvg_c3ep7/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp7fo8le_x/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp7fo8le_x/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp7fo8le_x/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp29eih7ic/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 32768, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp29eih7ic/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp29eih7ic/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp5l2o4ic4/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "pytorch", "dtype": "fp32", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp5l2o4ic4/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp5l2o4ic4/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmpzy7c0ipq/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton", "dtype": "fp32", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmpzy7c0ipq/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmpzy7c0ipq/cuda_utils.cpython-312-x86_64-"}
+/state/partition1/job-25275585/tmp8qvwl17z/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"impl": "triton_full", "dtype": "fp32", "d_model": 128, "seq_len": 65536, "batch": 1, "causal": true, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "status": "error: CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp8qvwl17z/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp8qvwl17z/cuda_utils.cpython-312-x86_64-"}

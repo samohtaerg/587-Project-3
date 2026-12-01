@@ -1,0 +1,1499 @@
+[
+  {
+    "name": "snapshot_small_128_forward_bf16",
+    "timeline_png": "results/memory/snapshot_small_128_forward_bf16_timeline.png",
+    "peak_from_trace_mb": 766.7763671875,
+    "largest": [
+      {
+        "size_mb": 14.6484375,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 9.765625,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 4.5,
+        "count_of_this_size": 36,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 96,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 96,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 96,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 96,
+        "frames": [
+          "model.py:527:silu",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 96,
+        "frames": [
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main"
+        ]
+      },
+      {
+        "size_mb": 1.5,
+        "count_of_this_size": 184,
+        "frames": [
+          "model.py:57:forward",
+          "model.py:243:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 1.5,
+        "count_of_this_size": 184,
+        "frames": [
+          "model.py:104:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_128_forward_none",
+    "timeline_png": "results/memory/snapshot_small_128_forward_none_timeline.png",
+    "peak_from_trace_mb": 548.1123046875,
+    "largest": [
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:527:silu",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 3.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_128_train_step_bf16",
+    "timeline_png": "results/memory/snapshot_small_128_train_step_bf16_timeline.png",
+    "peak_from_trace_mb": 2262.2763748168945,
+    "largest": [
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:71:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:72:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:74:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:75:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:78:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:80:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 8,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_128_train_step_none",
+    "timeline_png": "results/memory/snapshot_small_128_train_step_none_timeline.png",
+    "peak_from_trace_mb": 2252.6298828125,
+    "largest": [
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:71:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:72:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:74:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:75:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:78:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:80:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 11,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:11:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_256_forward_bf16",
+    "timeline_png": "results/memory/snapshot_small_256_forward_bf16_timeline.png",
+    "peak_from_trace_mb": 778.8310546875,
+    "largest": [
+      {
+        "size_mb": 19.53125,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 14.6484375,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 36,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 36,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:432:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 6.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_256_forward_none",
+    "timeline_png": "results/memory/snapshot_small_256_forward_none_timeline.png",
+    "peak_from_trace_mb": 587.2646484375,
+    "largest": [
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "model.py:527:silu",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 132,
+        "frames": [
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_256_train_step_bf16",
+    "timeline_png": "results/memory/snapshot_small_256_train_step_bf16_timeline.png",
+    "peak_from_trace_mb": 2855.7861404418945,
+    "largest": [
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 8,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:71:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:72:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:74:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:75:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:78:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:80:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_256_train_step_none",
+    "timeline_png": "results/memory/snapshot_small_256_train_step_none_timeline.png",
+    "peak_from_trace_mb": 3162.6494140625,
+    "largest": [
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 11,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:11:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 11,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:71:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:72:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:74:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "optimizer.py:75:step",
+          "benchmark.py:101:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_512_forward_bf16",
+    "timeline_png": "results/memory/snapshot_small_512_forward_bf16_timeline.png",
+    "peak_from_trace_mb": 896.9560546875,
+    "largest": [
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 36,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 36,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:432:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 14.6484375,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 12.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_512_forward_none",
+    "timeline_png": "results/memory/snapshot_small_512_forward_none_timeline.png",
+    "peak_from_trace_mb": 746.5810546875,
+    "largest": [
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 1,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 72,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:527:silu",
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 24.0,
+        "count_of_this_size": 60,
+        "frames": [
+          "model.py:397:forward",
+          "model.py:384:forward",
+          "model.py:247:forward",
+          "benchmark.py:74:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_512_train_step_bf16",
+    "timeline_png": "results/memory/snapshot_small_512_train_step_bf16_timeline.png",
+    "peak_from_trace_mb": 4330.4697341918945,
+    "largest": [
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 8,
+        "frames": [
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 8,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "nn_utils.py:7:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 120,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 6,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 6,
+        "frames": [
+          "nn_utils.py:11:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 39.0625,
+        "count_of_this_size": 6,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 29.296875,
+        "count_of_this_size": 32,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "snapshot_small_512_train_step_none",
+    "timeline_png": "results/memory/snapshot_small_512_train_step_none_timeline.png",
+    "peak_from_trace_mb": 5208.7822265625,
+    "largest": [
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 11,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:41:forward",
+          "model.py:253:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:11:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:12:log_softmax",
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 11,
+        "frames": [
+          "nn_utils.py:16:cross_entropy",
+          "benchmark.py:89:run_step",
+          "benchmark.py:155:benchmark",
+          "benchmark.py:209:main",
+          "benchmark.py:213:<module>"
+        ]
+      },
+      {
+        "size_mb": 78.125,
+        "count_of_this_size": 11,
+        "frames": [
+          "??:0:torch::unwind::unwind()",
+          "??:0:torch::CapturedTraceback::gather(bool, bool, bool)",
+          "memory_snapshot.cpp:0:torch::cuda::(anonymous namespace)::gather_with_cpp()",
+          "CUDACachingAllocator.cpp:0:c10::cuda::CUDACachingAllocator::Native::DeviceCachingAllocator::malloc(signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::malloc(void**, signed char, unsigned long, CUstream_st*)",
+          ":0:c10::cuda::CUDACachingAllocator::Native::NativeCachingAllocator::allocate(unsigned long)"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 204,
+        "frames": [
+          "_backends.py:288:einsum",
+          "einops.py:916:einsum",
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 204,
+        "frames": [
+          "model.py:425:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 204,
+        "frames": [
+          "model.py:428:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step",
+          "benchmark.py:155:benchmark"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 204,
+        "frames": [
+          "nn_utils.py:5:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step"
+        ]
+      },
+      {
+        "size_mb": 48.0,
+        "count_of_this_size": 204,
+        "frames": [
+          "nn_utils.py:6:softmax",
+          "model.py:430:scaled_dot_product_attention",
+          "model.py:516:forward",
+          "model.py:380:forward",
+          "model.py:247:forward",
+          "benchmark.py:88:run_step"
+        ]
+      }
+    ]
+  }
+]

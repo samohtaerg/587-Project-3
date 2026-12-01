@@ -1,0 +1,208 @@
+/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/autograd/graph.py:823: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:180.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{"impl": "eager", "d_model": 16, "seq_len": 256, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.12084255693480372, "fwd_std_ms": 0.01040510926164378, "bwd_ms": 0.38337556179612875, "bwd_std_ms": 0.020416319413976244, "mem_before_bwd_mb": 68.6484375, "status": "ok"}
+{"impl": "eager", "d_model": 16, "seq_len": 1024, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.20525115774944425, "fwd_std_ms": 0.0027660184697346113, "bwd_ms": 0.5281106336042285, "bwd_std_ms": 0.026450955239673578, "mem_before_bwd_mb": 130.59375, "status": "ok"}
+{"impl": "eager", "d_model": 16, "seq_len": 4096, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 2.1377002145163715, "fwd_std_ms": 0.003933856521582374, "bwd_ms": 5.019022228661925, "bwd_std_ms": 0.008398168246827067, "mem_before_bwd_mb": 1098.375, "status": "ok"}
+{"impl": "eager", "d_model": 16, "seq_len": 8192, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 8.602643716149032, "fwd_std_ms": 0.011719723046560491, "bwd_ms": 19.6786469547078, "bwd_std_ms": 0.04540065920688347, "mem_before_bwd_mb": 4180.75, "status": "ok"}
+{"impl": "eager", "d_model": 16, "seq_len": 16384, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 33.27251859474927, "fwd_std_ms": 0.037308910773447265, "bwd_ms": 77.2245857771486, "bwd_std_ms": 0.06449195089959642, "mem_before_bwd_mb": 16489.5, "status": "ok"}
+{"impl": "eager", "d_model": 32, "seq_len": 256, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.11991742765530944, "fwd_std_ms": 0.006409686076931985, "bwd_ms": 0.38972165202721953, "bwd_std_ms": 0.010481411281281598, "mem_before_bwd_mb": 69.2734375, "status": "ok"}
+{"impl": "eager", "d_model": 32, "seq_len": 1024, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.21497578592970967, "fwd_std_ms": 0.003297198157183475, "bwd_ms": 0.5354798724874854, "bwd_std_ms": 0.005768485583825963, "mem_before_bwd_mb": 133.09375, "status": "ok"}
+{"impl": "eager", "d_model": 32, "seq_len": 4096, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 2.220109668560326, "fwd_std_ms": 0.0030617325652333035, "bwd_ms": 5.104079591110349, "bwd_std_ms": 0.005487636265178339, "mem_before_bwd_mb": 1108.375, "status": "ok"}
+{"impl": "eager", "d_model": 32, "seq_len": 8192, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 8.941373880952597, "fwd_std_ms": 0.03609011317613343, "bwd_ms": 19.988585878163576, "bwd_std_ms": 0.02219318936638616, "mem_before_bwd_mb": 4200.75, "status": "ok"}
+{"impl": "eager", "d_model": 32, "seq_len": 16384, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 34.55855425912887, "fwd_std_ms": 0.02244062134166106, "bwd_ms": 78.42663860879838, "bwd_std_ms": 0.11182329044249752, "mem_before_bwd_mb": 16529.5, "status": "ok"}
+{"impl": "eager", "d_model": 64, "seq_len": 256, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.11714640771970153, "fwd_std_ms": 0.007300948095430984, "bwd_ms": 0.37058813497424126, "bwd_std_ms": 0.010946039551789064, "mem_before_bwd_mb": 70.5234375, "status": "ok"}
+{"impl": "eager", "d_model": 64, "seq_len": 1024, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.2372267679311335, "fwd_std_ms": 0.002834463403423747, "bwd_ms": 0.5456541944295168, "bwd_std_ms": 0.005563902521566764, "mem_before_bwd_mb": 138.09375, "status": "ok"}
+{"impl": "eager", "d_model": 64, "seq_len": 4096, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 2.5079123489558697, "fwd_std_ms": 0.004519025974539448, "bwd_ms": 5.636750815901905, "bwd_std_ms": 0.008486103409710863, "mem_before_bwd_mb": 1128.375, "status": "ok"}
+{"impl": "eager", "d_model": 64, "seq_len": 8192, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 10.171352224424481, "fwd_std_ms": 0.00874739885787287, "bwd_ms": 22.35730796121061, "bwd_std_ms": 0.024860283556333122, "mem_before_bwd_mb": 4240.75, "status": "ok"}
+{"impl": "eager", "d_model": 64, "seq_len": 16384, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 39.90555931581184, "fwd_std_ms": 0.034127347674838375, "bwd_ms": 88.29452686943114, "bwd_std_ms": 0.06248055197181491, "mem_before_bwd_mb": 16609.5, "status": "ok"}
+{"impl": "eager", "d_model": 128, "seq_len": 256, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.12019311776384711, "fwd_std_ms": 0.007208946329674861, "bwd_ms": 0.392976903822273, "bwd_std_ms": 0.010160925760409585, "mem_before_bwd_mb": 73.0234375, "status": "ok"}
+{"impl": "eager", "d_model": 128, "seq_len": 1024, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 0.2770201722159982, "fwd_std_ms": 0.003078144114047396, "bwd_ms": 0.6300659640692174, "bwd_std_ms": 0.007731377536220957, "mem_before_bwd_mb": 148.09375, "status": "ok"}
+{"impl": "eager", "d_model": 128, "seq_len": 4096, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 3.1165669695474207, "fwd_std_ms": 0.004158542560195479, "bwd_ms": 6.862338453065604, "bwd_std_ms": 0.028490734836046902, "mem_before_bwd_mb": 1168.375, "status": "ok"}
+{"impl": "eager", "d_model": 128, "seq_len": 8192, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 12.466084521729499, "fwd_std_ms": 0.012219074726827454, "bwd_ms": 26.80165281984955, "bwd_std_ms": 0.04054620452501669, "mem_before_bwd_mb": 4320.75, "status": "ok"}
+{"impl": "eager", "d_model": 128, "seq_len": 16384, "batch": 8, "torch": "2.6.0+cu124", "python": "3.12.15", "gpu": "NVIDIA H200", "fwd_ms": 48.89465098967776, "fwd_std_ms": 0.10923539222317241, "bwd_ms": 105.98231395008042, "bwd_std_ms": 0.059306103286064685, "mem_before_bwd_mb": 16769.5, "status": "ok"}
+/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py:194: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+/state/partition1/job-25275585/tmp8qchxule/main.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ac10374/587-Project-3/systems/bench_attention.py", line 105, in <module>
+    main()
+  File "/home/ac10374/587-Project-3/systems/bench_attention.py", line 93, in main
+    rec.update(bench_one(fn, d, n, args.iters, args.warmup, "cuda"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ac10374/587-Project-3/systems/bench_attention.py", line 45, in bench_one
+    out = fn(q, k, v)
+          ^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 574, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in __call__
+    return self._torchdynamo_orig_callable(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1164, in __call__
+    result = self._inner_convert(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 547, in __call__
+    return _compile(
+           ^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 986, in _compile
+    guarded_code = compile_inner(code, one_graph, hooks, transform)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 715, in compile_inner
+    return _compile_inner(code, one_graph, hooks, transform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_utils_internal.py", line 95, in wrapper_function
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 750, in _compile_inner
+    out_code = transform_code_object(code, transform)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1361, in transform_code_object
+    transformations(instructions, code_options)
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 231, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 662, in transform
+    tracer.run()
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2868, in run
+    super().run()
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1052, in run
+    while self.step():
+          ^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 962, in step
+    self.dispatch_table[inst.opcode](self, inst)
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 3048, in RETURN_VALUE
+    self._return(inst)
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 3033, in _return
+    self.output.compile_subgraph(
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1101, in compile_subgraph
+    self.compile_and_call_fx_graph(
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1382, in compile_and_call_fx_graph
+    compiled_fn = self.call_user_compiler(gm)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1432, in call_user_compiler
+    return self._call_user_compiler(gm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1483, in _call_user_compiler
+    raise BackendCompilerFailed(self.compiler_fn, e).with_traceback(
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1462, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, self.example_inputs())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/repro/after_dynamo.py", line 130, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/__init__.py", line 2340, in __call__
+    return compile_fx(model_, inputs_, config_patches=self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1863, in compile_fx
+    return aot_autograd(
+           ^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/backends/common.py", line 83, in __call__
+    cg = aot_module_simplified(gm, example_inputs, **self.kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1155, in aot_module_simplified
+    compiled_fn = dispatch_and_compile()
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1131, in dispatch_and_compile
+    compiled_fn, _ = create_aot_dispatcher_function(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 580, in create_aot_dispatcher_function
+    return _create_aot_dispatcher_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 830, in _create_aot_dispatcher_function
+    compiled_fn, fw_metadata = compiler_fn(
+                               ^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/_aot_autograd/jit_compile_runtime_wrappers.py", line 678, in aot_dispatch_autograd
+    compiled_fw_func = aot_config.fw_compiler(fw_module, adjusted_flat_args)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 489, in __call__
+    return self.compiler_fn(gm, example_inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1741, in fw_compiler_base
+    return inner_compile(
+           ^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 569, in compile_fx_inner
+    return wrap_compiler_debug(_compile_fx_inner, compiler_name="inductor")(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_dynamo/repro/after_aot.py", line 102, in debug_wrapper
+    inner_compiled_fn = compiler_fn(gm, example_inputs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 685, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1129, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1044, in codegen_and_compile
+    compiled_fn = graph.compile_to_module().call
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/graph.py", line 2027, in compile_to_module
+    return self._compile_to_module()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/graph.py", line 2033, in _compile_to_module
+    self.codegen_with_cpp_wrapper() if self.cpp_wrapper else self.codegen()
+                                                             ^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/graph.py", line 1968, in codegen
+    self.scheduler.codegen()
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/scheduler.py", line 3477, in codegen
+    return self._codegen()
+           ^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/scheduler.py", line 3554, in _codegen
+    self.get_backend(device).codegen_node(node)
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/codegen/cuda_combined_scheduling.py", line 80, in codegen_node
+    return self._triton_scheduling.codegen_node(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 1219, in codegen_node
+    return self.codegen_node_schedule(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/codegen/simd.py", line 1263, in codegen_node_schedule
+    src_code = kernel.codegen_kernel()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 3154, in codegen_kernel
+    **self.inductor_meta_common(),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/_inductor/codegen/triton.py", line 3013, in inductor_meta_common
+    "backend_hash": torch.utils._triton.triton_hash_with_backend(),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/utils/_triton.py", line 111, in triton_hash_with_backend
+    backend = triton_backend()
+              ^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/torch/utils/_triton.py", line 103, in triton_backend
+    target = driver.active.get_current_target()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/runtime/driver.py", line 23, in __getattr__
+    self._initialize_obj()
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/runtime/driver.py", line 20, in _initialize_obj
+    self._obj = self._init_fn()
+                ^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/runtime/driver.py", line 9, in _create_driver
+    return actives[0]()
+           ^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 450, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 80, in __init__
+    mod = compile_module_from_src(Path(os.path.join(dirname, "driver.c")).read_text(), "cuda_utils")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 57, in compile_module_from_src
+    so = _build(name, src_path, tmpdir, library_dirs(), include_dir, libraries)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ac10374/venvs/cse587-a3/lib64/python3.12/site-packages/triton/runtime/build.py", line 50, in _build
+    ret = subprocess.check_call(cc_cmd)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+CalledProcessError: Command '['/usr/bin/gcc', '/state/partition1/job-25275585/tmp8qchxule/main.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/state/partition1/job-25275585/tmp8qchxule/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-lcuda', '-L/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/state/partition1/job-25275585/tmp8qchxule', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+
+Set TORCH_LOGS="+dynamo" and TORCHDYNAMO_VERBOSE=1 for more information
+
+
+You can suppress this exception and fall back to eager by setting:
+    import torch._dynamo
+    torch._dynamo.config.suppress_errors = True
+
