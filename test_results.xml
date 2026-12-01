@@ -1,0 +1,1410 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="16" time="137.815" timestamp="2026-12-01T09:36:21.883773-05:00" hostname="gh111.hpc.nyu.edu"><testcase classname="tests.test_attention" name="test_flash_forward_pass_pytorch" time="11.685" /><testcase classname="tests.test_attention" name="test_flash_forward_pass_triton[False]" time="3.187" /><testcase classname="tests.test_attention" name="test_flash_forward_pass_triton[True]" time="0.814" /><testcase classname="tests.test_attention" name="test_flash_backward_pytorch" time="43.803" /><testcase classname="tests.test_attention" name="test_flash_backward_triton[False]" time="3.172" /><testcase classname="tests.test_attention" name="test_flash_backward_triton[True]" time="0.668" /><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.0016-ToyModel]" time="7.453"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.0016, model_class = &lt;class 'tests.common.ToyModel'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c13f6d50&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.0016-ToyModelWithTiedWeights]" time="5.825"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 0 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.0016
+model_class = &lt;class 'tests.common.ToyModelWithTiedWeights'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461e372f6b0&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 0 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.0001-ToyModel]" time="6.317"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.0001, model_class = &lt;class 'tests.common.ToyModel'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c1e35610&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.0001-ToyModelWithTiedWeights]" time="6.134"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 0 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.0001
+model_class = &lt;class 'tests.common.ToyModelWithTiedWeights'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c1c7df40&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 0 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.01-ToyModel]" time="5.841"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.01, model_class = &lt;class 'tests.common.ToyModel'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461e014c4a0&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp" name="test_DistributedDataParallelCPU[0.01-ToyModelWithTiedWeights]" time="6.459"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp.py&quot;, line 74, in _test_DistributedDataParallelCPU&#10;    ddp_model = get_ddp_bucketed(&#10;                ^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 94, in get_ddp_bucketed&#10;    raise NotImplementedError&#10;NotImplementedError">bucket_size_mb = 0.01
+model_class = &lt;class 'tests.common.ToyModelWithTiedWeights'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    @pytest.mark.parametrize("bucket_size_mb", [0.0016, 0.0001, 0.01])
+    def test_DistributedDataParallelCPU(bucket_size_mb, model_class):
+        """
+        bucket_size_mb 0.0016 is designed to test the case with 2 buckets (one bucket
+        has 2 parameter tensors, the other has 2).
+    
+        bucket_size_mb 0.0001 is designed to test the case with 3 buckets (each bucket
+        has one parameter tensors).
+    
+        bucket_size_mb 0.01 is designed to test the case with 1 buckets (containing
+        3 parameter tensors).
+        """
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelCPU,
+            args=(world_size, bucket_size_mb, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461e372fb90&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp.py", line 74, in _test_DistributedDataParallelCPU
+E           ddp_model = get_ddp_bucketed(
+E                       ^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 94, in get_ddp_bucketed
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp_individual_parameters" name="test_DistributedDataParallelIndividualParameters[ToyModel]" time="5.532"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp_individual_parameters.py&quot;, line 57, in _test_DistributedDataParallelIndividualParameters&#10;    ddp_model = get_ddp_individual_parameters(ddp_base)&#10;                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 58, in get_ddp_individual_parameters&#10;    raise NotImplementedError&#10;NotImplementedError">model_class = &lt;class 'tests.common.ToyModel'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    def test_DistributedDataParallelIndividualParameters(model_class):
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelIndividualParameters,
+            args=(world_size, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp_individual_parameters.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c197b380&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp_individual_parameters.py", line 57, in _test_DistributedDataParallelIndividualParameters
+E           ddp_model = get_ddp_individual_parameters(ddp_base)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 58, in get_ddp_individual_parameters
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_ddp_individual_parameters" name="test_DistributedDataParallelIndividualParameters[ToyModelWithTiedWeights]" time="6.363"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 0 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_ddp_individual_parameters.py&quot;, line 57, in _test_DistributedDataParallelIndividualParameters&#10;    ddp_model = get_ddp_individual_parameters(ddp_base)&#10;                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 58, in get_ddp_individual_parameters&#10;    raise NotImplementedError&#10;NotImplementedError">model_class = &lt;class 'tests.common.ToyModelWithTiedWeights'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    def test_DistributedDataParallelIndividualParameters(model_class):
+        world_size = 2
+&gt;       mp.spawn(
+            _test_DistributedDataParallelIndividualParameters,
+            args=(world_size, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_ddp_individual_parameters.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461e372f830&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 0 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_ddp_individual_parameters.py", line 57, in _test_DistributedDataParallelIndividualParameters
+E           ddp_model = get_ddp_individual_parameters(ddp_base)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 58, in get_ddp_individual_parameters
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_sharded_optimizer" name="test_sharded_optimizer[ToyModel]" time="12.560"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 1 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_sharded_optimizer.py&quot;, line 45, in _test_sharded_optimizer&#10;    sharded_optimizer = get_sharded_optimizer(&#10;                        ^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 141, in get_sharded_optimizer&#10;    raise NotImplementedError&#10;NotImplementedError">model_class = &lt;class 'tests.common.ToyModel'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    def test_sharded_optimizer(model_class):
+        world_size = 2
+&gt;       mp.spawn(
+            _test_sharded_optimizer,
+            args=(world_size, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_sharded_optimizer.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c159be90&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 1 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_sharded_optimizer.py", line 45, in _test_sharded_optimizer
+E           sharded_optimizer = get_sharded_optimizer(
+E                               ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 141, in get_sharded_optimizer
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase><testcase classname="tests.test_sharded_optimizer" name="test_sharded_optimizer[ToyModelWithTiedWeights]" time="11.281"><failure message="torch.multiprocessing.spawn.ProcessRaisedException: &#10;&#10;-- Process 0 terminated with the following error:&#10;Traceback (most recent call last):&#10;  File &quot;/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py&quot;, line 90, in _wrap&#10;    fn(i, *args)&#10;  File &quot;/home/ac10374/587-Project-3/tests/test_sharded_optimizer.py&quot;, line 45, in _test_sharded_optimizer&#10;    sharded_optimizer = get_sharded_optimizer(&#10;                        ^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;/home/ac10374/587-Project-3/tests/adapters.py&quot;, line 141, in get_sharded_optimizer&#10;    raise NotImplementedError&#10;NotImplementedError">model_class = &lt;class 'tests.common.ToyModelWithTiedWeights'&gt;
+
+    @pytest.mark.parametrize("model_class", [ToyModel, ToyModelWithTiedWeights])
+    def test_sharded_optimizer(model_class):
+        world_size = 2
+&gt;       mp.spawn(
+            _test_sharded_optimizer,
+            args=(world_size, model_class),
+            nprocs=world_size,
+            join=True,
+        )
+
+tests/test_sharded_optimizer.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:340: in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:296: in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.multiprocessing.spawn.ProcessContext object at 0x1461c15dff50&gt;
+timeout = None, grace_period = None
+
+    def join(
+        self, timeout: Optional[float] = None, grace_period: Optional[float] = None
+    ):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode &lt; 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"&lt;Unknown signal {-exitcode}&gt;"
+                raise ProcessExitedException(
+                    "process %d terminated with signal %s" % (error_index, name),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    "process %d terminated with exit code %d" % (error_index, exitcode),
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = "\n\n-- Process %d terminated with the following error:\n" % error_index
+        msg += original_trace
+&gt;       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 0 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+E           fn(i, *args)
+E         File "/home/ac10374/587-Project-3/tests/test_sharded_optimizer.py", line 45, in _test_sharded_optimizer
+E           sharded_optimizer = get_sharded_optimizer(
+E                               ^^^^^^^^^^^^^^^^^^^^^^
+E         File "/home/ac10374/587-Project-3/tests/adapters.py", line 141, in get_sharded_optimizer
+E           raise NotImplementedError
+E       NotImplementedError
+
+/scratch/ac10374/venvs/cse587-a3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py:215: ProcessRaisedException</failure></testcase></testsuite></testsuites>
