@@ -6,14 +6,14 @@
 \toprule
 kernel & ms / step & calls / step & \% of phase & matmul \\
 \midrule
-sm80\_xmma\_gemm\_f32f32\_f32f32\_f32\_tn\_n\_tilesize128x128x8\_stage3\_warpsize2x2x1\_ffma\_aligna4\_ & 6.648 & 61 & 35.2 & yes \\
-sm80\_xmma\_gemm\_f32f32\_f32f32\_f32\_tn\_n\_tilesize128x64x8\_stage3\_warpsize2x2x1\_ffma\_aligna4\_a & 5.535 & 24 & 29.3 & yes \\
+xmma\_gemm tn 128x128x8 & 6.648 & 61 & 35.2 & yes \\
+xmma\_gemm tn 128x64x8 & 5.535 & 24 & 29.3 & yes \\
 elementwise\_kernel [MulFunctor] & 0.953 & 146 & 5.1 &  \\
 vectorized\_elementwise\_kernel [MulFunctor] & 0.728 & 36 & 3.9 &  \\
-sm80\_xmma\_gemm\_f32f32\_f32f32\_f32\_tn\_n\_tilesize64x64x8\_stage3\_warpsize1x4x1\_ffma\_aligna4\_al & 0.724 & 12 & 3.8 & yes \\
+xmma\_gemm tn 64x64x8 & 0.724 & 12 & 3.8 & yes \\
 elementwise\_kernel [CUDAFunctor\_add] & 0.578 & 14 & 3.1 &  \\
 elementwise\_kernel [DivFunctor] & 0.540 & 12 & 2.9 &  \\
-sm80\_xmma\_gemm\_f32f32\_f32f32\_f32\_nn\_n\_tilesize64x64x8\_stage3\_warpsize1x4x1\_ffma\_aligna4\_al & 0.532 & 12 & 2.8 & yes \\
+xmma\_gemm nn 64x64x8 & 0.532 & 12 & 2.8 & yes \\
 elementwise\_kernel [where\_kernel\_impl] & 0.456 & 12 & 2.4 &  \\
 elementwise\_kernel [direct\_copy\_kernel\_cuda] & 0.396 & 72 & 2.1 &  \\
 reduce\_kernel [MaxOps] & 0.359 & 13 & 1.9 &  \\

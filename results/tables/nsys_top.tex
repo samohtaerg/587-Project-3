@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lllll}
+\toprule
+size & context & top fwd kernel & launches / fwd & top fwd+bwd kernel \\
+\midrule
+small & 128 & xmma\_gemm tn 64x64x8 & 73 & xmma\_gemm tn 64x64x8 \\
+small & 256 & xmma\_gemm tn 64x64x8 & 84 & xmma\_gemm tn 64x64x8 \\
+small & 512 & xmma\_gemm tn 128x128x8 & 61 & cutlass simt\_sgemm 256x128 nt \\
+small & 1024 & xmma\_gemm tn 128x128x8 & 97 & xmma\_gemm tn 128x128x8 \\
+medium & 128 & xmma\_gemm tn 128x64x8 & 48 & cutlass simt\_sgemm 256x128 nn \\
+medium & 256 & xmma\_gemm tn 64x256x8 & 48 & cutlass simt\_sgemm 256x128 nn \\
+medium & 512 & xmma\_gemm tn 128x128x8 & 169 & xmma\_gemm tn 128x128x8 \\
+medium & 1024 & xmma\_gemm tn 128x128x8 & 193 & xmma\_gemm tn 128x128x8 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Nsight Systems: the kernel with the most GPU time}\label{tab:nsys_top}
+\end{table}

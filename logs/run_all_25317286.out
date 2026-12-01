@@ -1,0 +1,7 @@
+==================== 06_attention_bench (Tue Dec  1 08:33:37 EST 2026) ====================
+06_attention_bench: ok -- log in logs/06_attention_bench.log
+==================== 08_tables_writeup (Tue Dec  1 08:37:25 EST 2026) ====================
+08_tables_writeup: ok -- log in logs/08_tables_writeup.log
+==================== summary ====================
+06_attention_bench: ok (228s)
+08_tables_writeup: ok (19s)

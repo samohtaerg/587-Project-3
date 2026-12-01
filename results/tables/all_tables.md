@@ -49,26 +49,30 @@
 
 | d | seq len | fwd eager (ms) | bwd eager (ms) | mem before bwd eager (MiB) | fwd compiled (ms) | bwd compiled (ms) | mem before bwd compiled (MiB) |
 |---|---|---|---|---|---|---|---|
-| 16 | 256 | 0.120 | 0.392 | 69 | 6.354 | 0.274 | 69 |
-| 16 | 1024 | 0.204 | 0.532 | 131 | 5.810 | 0.325 | 131 |
-| 16 | 4096 | 2.126 | 5.016 | 1098 | 5.759 | 2.155 | 1098 |
-| 16 | 8192 | 8.553 | 19.632 | 4181 | 9.502 | 8.169 | 4181 |
-| 16 | 16384 | 33.089 | 76.919 | 16490 | 30.313 | 31.887 | 16490 |
-| 32 | 256 | 0.118 | 0.401 | 69 | 4.877 | 0.269 | 69 |
-| 32 | 1024 | 0.213 | 0.539 | 133 | 5.261 | 0.343 | 133 |
-| 32 | 4096 | 2.211 | 5.103 | 1108 | 7.239 | 2.239 | 1108 |
-| 32 | 8192 | 8.887 | 19.940 | 4201 | 8.815 | 8.544 | 4201 |
-| 32 | 16384 | 34.338 | 78.117 | 16530 | 25.863 | 33.538 | 16530 |
-| 64 | 256 | 0.118 | 0.403 | 71 | 6.068 | 0.279 | 71 |
-| 64 | 1024 | 0.235 | 0.546 | 138 | 5.829 | 0.363 | 138 |
-| 64 | 4096 | 2.498 | 5.632 | 1128 | 6.942 | 2.767 | 1128 |
-| 64 | 8192 | 10.118 | 22.299 | 4241 | 10.126 | 10.865 | 4241 |
-| 64 | 16384 | 39.727 | 87.985 | 16610 | 31.583 | 43.379 | 16610 |
-| 128 | 256 | 0.118 | 0.401 | 73 | 5.016 | 0.274 | 73 |
-| 128 | 1024 | 0.275 | 0.627 | 148 | 4.947 | 0.440 | 148 |
-| 128 | 4096 | 3.105 | 6.850 | 1168 | 6.869 | 3.994 | 1168 |
-| 128 | 8192 | 12.416 | 26.731 | 4321 | 12.293 | 15.344 | 4321 |
-| 128 | 16384 | 48.602 | 105.662 | 16770 | 38.951 | 60.894 | 16770 |
+| 16 | 256 | 0.117 | 0.379 | 69 | 0.069 | 0.257 | 69 |
+| 16 | 1024 | 0.202 | 0.521 | 131 | 0.105 | 0.315 | 131 |
+| 16 | 4096 | 2.121 | 4.991 | 1098 | 0.802 | 2.126 | 1098 |
+| 16 | 8192 | 8.548 | 19.583 | 4181 | 3.001 | 8.149 | 4181 |
+| 16 | 16384 | 33.049 | 76.843 | 16490 | 12.056 | 31.897 | 16490 |
+| 16 | 32768 | OOM | OOM | OOM | OOM | OOM | OOM |
+| 32 | 256 | 0.115 | 0.383 | 69 | 0.069 | 0.254 | 69 |
+| 32 | 1024 | 0.217 | 0.549 | 133 | 0.115 | 0.333 | 133 |
+| 32 | 4096 | 2.204 | 5.075 | 1108 | 0.884 | 2.222 | 1108 |
+| 32 | 8192 | 8.883 | 19.894 | 4201 | 3.335 | 8.550 | 4201 |
+| 32 | 16384 | 34.330 | 78.045 | 16530 | 13.505 | 33.459 | 16530 |
+| 32 | 32768 | OOM | OOM | OOM | OOM | OOM | OOM |
+| 64 | 256 | 0.115 | 0.382 | 71 | 0.069 | 0.255 | 71 |
+| 64 | 1024 | 0.239 | 0.559 | 138 | 0.137 | 0.348 | 138 |
+| 64 | 4096 | 2.493 | 5.612 | 1128 | 1.174 | 2.750 | 1128 |
+| 64 | 8192 | 10.115 | 22.263 | 4241 | 4.570 | 10.859 | 4241 |
+| 64 | 16384 | 39.716 | 87.908 | 16610 | 19.009 | 43.319 | 16610 |
+| 64 | 32768 | OOM | OOM | OOM | OOM | OOM | OOM |
+| 128 | 256 | 0.116 | 0.383 | 73 | 0.069 | 0.258 | 73 |
+| 128 | 1024 | 0.278 | 0.634 | 148 | 0.179 | 0.429 | 148 |
+| 128 | 4096 | 3.103 | 6.836 | 1168 | 1.785 | 3.967 | 1168 |
+| 128 | 8192 | 12.414 | 26.687 | 4321 | 6.883 | 15.303 | 4321 |
+| 128 | 16384 | 48.596 | 105.620 | 16770 | 27.762 | 60.616 | 16770 |
+| 128 | 32768 | OOM | OOM | OOM | OOM | OOM | OOM |
 
 ### Vanilla vs. torch.compile'd Transformer (FP32, batch 4)
 
@@ -173,31 +177,44 @@
 | 128 | 32768 | 29.245 | 58.138 | 87.408 | 7.321 | 34.921 | 42.162 | 7.329 | 17.795 | 25.081 |
 | 128 | 65536 | 112.444 | 227.937 | 339.903 | 26.205 | 130.700 | 155.586 | 25.845 | 71.491 | 98.213 |
 
-### Nsight Systems summary (per measured step, warm-up excluded via NVTX)
+### Nsight Systems: time per measured step (warm-up excluded via NVTX); GEMM % is the share of GPU kernel time spent in matrix multiplication
 
-| size | context | fwd NVTX wall (ms) | fwd GPU kernels (ms) | fwd timeit (ms) | top fwd kernel | calls / fwd | top fwd+bwd kernel | matmul % fwd | matmul % train step | softmax (ms/layer) | QK^T + PV (ms/layer) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| medium | 1024 | 120.52 | 116.90 | 119.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 193 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 68.0 | 64.2 | 0.736 | 0.817 |
-| medium | 128 | 56.06 | 14.84 | 40.37 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage | 48 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1> | 77.7 | 53.4 | 0.022 | 0.027 |
-| medium | 256 | 56.25 | 26.06 | 41.87 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x256x8_stage | 48 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1> | 78.5 | 63.0 | 0.052 | 0.065 |
-| medium | 512 | 57.22 | 52.45 | 55.39 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 169 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 74.3 | 66.3 | 0.203 | 0.225 |
-| small | 1024 | 43.24 | 40.92 | 42.70 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 97 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 64.2 | 60.7 | 0.558 | 0.628 |
-| small | 128 | 28.30 | 5.36 | 21.48 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 73 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 71.9 | 51.9 | 0.019 | 0.024 |
-| small | 256 | 30.20 | 9.42 | 22.22 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 84 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3 | 74.4 | 61.6 | 0.042 | 0.055 |
-| small | 512 | 29.36 | 18.88 | 22.79 | sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stag | 61 | Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 71.2 | 63.7 | 0.154 | 0.177 |
+| size | context | fwd NVTX range (ms) | fwd GPU busy (ms) | fwd timeit (ms) | GEMM % fwd | GEMM % train step | softmax (ms/layer) | PV matmul (ms/layer) |
+|---|---|---|---|---|---|---|---|---|
+| small | 128 | 28.30 | 5.36 | 21.48 | 71.9 | 51.9 | 0.019 | 0.010 |
+| small | 256 | 30.20 | 9.42 | 22.22 | 74.4 | 61.6 | 0.042 | 0.022 |
+| small | 512 | 29.36 | 18.88 | 22.79 | 71.2 | 63.7 | 0.154 | 0.052 |
+| small | 1024 | 43.24 | 40.92 | 42.70 | 64.2 | 60.7 | 0.558 | 0.176 |
+| medium | 128 | 56.06 | 14.84 | 40.37 | 77.7 | 53.4 | 0.022 | 0.012 |
+| medium | 256 | 56.25 | 26.06 | 41.87 | 78.5 | 63.0 | 0.052 | 0.023 |
+| medium | 512 | 57.22 | 52.45 | 55.39 | 74.3 | 66.3 | 0.203 | 0.063 |
+| medium | 1024 | 120.52 | 116.90 | 119.70 | 68.0 | 64.2 | 0.736 | 0.220 |
+
+### Nsight Systems: the kernel with the most GPU time
+
+| size | context | top fwd kernel | launches / fwd | top fwd+bwd kernel |
+|---|---|---|---|---|
+| small | 128 | xmma_gemm tn 64x64x8 | 73 | xmma_gemm tn 64x64x8 |
+| small | 256 | xmma_gemm tn 64x64x8 | 84 | xmma_gemm tn 64x64x8 |
+| small | 512 | xmma_gemm tn 128x128x8 | 61 | cutlass simt_sgemm 256x128 nt |
+| small | 1024 | xmma_gemm tn 128x128x8 | 97 | xmma_gemm tn 128x128x8 |
+| medium | 128 | xmma_gemm tn 128x64x8 | 48 | cutlass simt_sgemm 256x128 nn |
+| medium | 256 | xmma_gemm tn 64x256x8 | 48 | cutlass simt_sgemm 256x128 nn |
+| medium | 512 | xmma_gemm tn 128x128x8 | 169 | xmma_gemm tn 128x128x8 |
+| medium | 1024 | xmma_gemm tn 128x128x8 | 193 | xmma_gemm tn 128x128x8 |
 
 ### Top CUDA kernels in the forward phase (small_512)
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.648 | 61 | 35.2 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.535 | 24 | 29.3 | yes |
+| xmma_gemm tn 128x128x8 | 6.648 | 61 | 35.2 | yes |
+| xmma_gemm tn 128x64x8 | 5.535 | 24 | 29.3 | yes |
 | elementwise_kernel [MulFunctor] | 0.953 | 146 | 5.1 |  |
 | vectorized_elementwise_kernel [MulFunctor] | 0.728 | 36 | 3.9 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.724 | 12 | 3.8 | yes |
+| xmma_gemm tn 64x64x8 | 0.724 | 12 | 3.8 | yes |
 | elementwise_kernel [CUDAFunctor_add] | 0.578 | 14 | 3.1 |  |
 | elementwise_kernel [DivFunctor] | 0.540 | 12 | 2.9 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.532 | 12 | 2.8 | yes |
+| xmma_gemm nn 64x64x8 | 0.532 | 12 | 2.8 | yes |
 | elementwise_kernel [where_kernel_impl] | 0.456 | 12 | 2.4 |  |
 | elementwise_kernel [direct_copy_kernel_cuda] | 0.396 | 72 | 2.1 |  |
 | reduce_kernel [MaxOps] | 0.359 | 13 | 1.9 |  |
@@ -207,18 +224,18 @@
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 8.632 | 73 | 23.7 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.514 | 25 | 15.1 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.951 | 36 | 10.8 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.472 | 60 | 9.5 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.645 | 12 | 7.3 | yes |
+| cutlass simt_sgemm 256x128 nt | 8.632 | 73 | 23.7 | yes |
+| xmma_gemm nn 128x128x8 | 5.514 | 25 | 15.1 | yes |
+| xmma_gemm nt 64x64x8 | 3.951 | 36 | 10.8 | yes |
+| xmma_gemm nn 64x64x8 | 3.472 | 60 | 9.5 | yes |
+| xmma_gemm nn 256x128x8 | 2.645 | 12 | 7.3 | yes |
 | vectorized_elementwise_kernel [MulFunctor] | 2.563 | 235 | 7.0 |  |
 | elementwise_kernel [DivFunctor] | 1.613 | 36 | 4.4 |  |
 | elementwise_kernel [direct_copy_kernel_cuda] | 1.418 | 157 | 3.9 |  |
 | vectorized_elementwise_kernel [CUDAFunctor_add] | 1.291 | 159 | 3.5 |  |
 | elementwise_kernel [MulFunctor] | 0.951 | 173 | 2.6 |  |
 | reduce_kernel [sum_functor] | 0.919 | 76 | 2.5 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 0.710 | 12 | 1.9 | yes |
+| xmma_gemm tn 64x64x8 | 0.710 | 12 | 1.9 | yes |
 
 ### Top CUDA kernels in the optimizer step phase (small_512)
 
@@ -236,14 +253,14 @@
 
 | kernel | ms / step | calls / step | % of phase | matmul |
 |---|---|---|---|---|
-| Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nt_align1> | 8.632 | 73 | 15.6 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 6.648 | 61 | 12.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize128x64x8_stage3_warpsize2x2x1_ffma_aligna4_a | 5.535 | 24 | 10.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize128x128x8_stage3_warpsize2x2x1_ffma_aligna4_ | 5.514 | 25 | 10.0 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 4.005 | 72 | 7.2 | yes |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nt_n_tilesize64x64x8_stage3_warpsize1x4x1_ffma_aligna4_al | 3.951 | 36 | 7.1 | yes |
+| cutlass simt_sgemm 256x128 nt | 8.632 | 73 | 15.6 | yes |
+| xmma_gemm tn 128x128x8 | 6.648 | 61 | 12.0 | yes |
+| xmma_gemm tn 128x64x8 | 5.535 | 24 | 10.0 | yes |
+| xmma_gemm nn 128x128x8 | 5.514 | 25 | 10.0 | yes |
+| xmma_gemm nn 64x64x8 | 4.005 | 72 | 7.2 | yes |
+| xmma_gemm nt 64x64x8 | 3.951 | 36 | 7.1 | yes |
 | vectorized_elementwise_kernel [MulFunctor] | 3.292 | 271 | 6.0 |  |
-| sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize256x128x8_stage3_warpsize4x2x1_ffma_aligna4_ | 2.645 | 12 | 4.8 | yes |
+| xmma_gemm nn 256x128x8 | 2.645 | 12 | 4.8 | yes |
 | elementwise_kernel [DivFunctor] | 2.154 | 48 | 3.9 |  |
 | elementwise_kernel [MulFunctor] | 1.904 | 319 | 3.4 |  |
 | elementwise_kernel [direct_copy_kernel_cuda] | 1.814 | 229 | 3.3 |  |
